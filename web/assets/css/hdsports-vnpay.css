@@ -1,0 +1,120 @@
+/* HDSports thanh toán COD + VNPAY Sandbox */
+.hd-real-payments {
+    border: 1px solid #dce1e5;
+    border-radius: 9px;
+    overflow: hidden
+}
+
+.hd-real-pay-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 17px 14px;
+    margin: 0;
+    font-weight: 700;
+    cursor: pointer
+}
+
+.hd-real-pay-row+.hd-real-pay-row {
+    border-top: 1px solid #e5e9ee
+}
+
+.hd-real-pay-row:hover {
+    background: #f5f9f6
+}
+
+.hd-real-pay-row:has(input:checked) {
+    background: #f4faef
+}
+
+.hd-real-pay-row input {
+    width: 18px;
+    height: 18px;
+    accent-color: #1b8000;
+    flex: none
+}
+
+.hd-real-pay-row img {
+    object-fit: contain
+}
+
+.hd-real-pay-vnpay-logo {
+    font-weight: 900;
+    letter-spacing: -.04em;
+    color: #ed142f;
+    font-size: 1.1rem;
+    white-space: nowrap
+}
+
+.hd-real-pay-vnpay-logo strong {
+    color: #0674b7
+}
+
+.hd-real-pay-row:has(input:disabled) {
+    opacity: .55;
+    cursor: not-allowed
+}
+/* =====================================================
+   LOGO THANH TOAN: FOOTER + LUA CHON VNPAY TAI GIO HANG
+   ===================================================== */
+.hd-footer-payment-logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+.hd-footer-payment-logos .hd-footer-payment-item,
+.hd-checkout-payment-logos .hd-footer-payment-item {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-height: 30px;
+    border-radius: 5px;
+    padding: 3px 5px;
+    background: #fff;
+    border: 1px solid #e5e8ed;
+    margin: 0 !important;
+}
+.hd-footer-payment-logos .hd-footer-payment-item img,
+.hd-checkout-payment-logos .hd-footer-payment-item img {
+    width: auto;
+    max-width: 56px;
+    height: 24px;
+    display: block;
+    object-fit: contain;
+}
+.hd-footer-payment-logos .hd-footer-payment-item.is-icon img,
+.hd-checkout-payment-logos .hd-footer-payment-item.is-icon img {
+    width: 25px;
+    height: 25px;
+}
+.hd-footer-payment-logos .hd-real-pay-vnpay-logo,
+.hd-checkout-payment-logos .hd-real-pay-vnpay-logo {
+    color: #ed142f;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.4;
+    white-space: nowrap;
+    padding: 3px 12px !important;
+}
+.hd-footer-payment-logos .hd-real-pay-vnpay-logo strong,
+.hd-checkout-payment-logos .hd-real-pay-vnpay-logo strong {
+    color: #0674b7;
+}
+.hd-checkout-payment-logos {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    flex: 1 1 250px;
+}
+.hd-real-pay-row > span:not(.hd-checkout-payment-logos) {
+    flex: 0 1 auto;
+}
+@media (max-width: 767.98px) {
+    .hd-footer-payment-logos,
+    .hd-checkout-payment-logos { gap: 7px; }
+    .hd-checkout-payment-logos { flex-basis: 100%; margin-left: 28px; }
+}

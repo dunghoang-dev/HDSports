@@ -1,0 +1,34 @@
+# NetBeans / Ant generated output
+/build/
+/dist/
+/nbproject/private/
+*.class
+*.log
+
+# Local database & Tomcat credentials
+/web/META-INF/context.xml
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Locally uploaded user/admin media (keep source images under web/assets)
+/uploads/
+
+# Raw database export with accounts, personal details and orders
+/hdsports.sql
+
+# Local archives and backups
+*.zip
+*.rar
+*.7z
+*.bak
+*.sql.bak
+/backups/
+
+# OS/IDE temporary files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

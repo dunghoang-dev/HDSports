@@ -1,0 +1,284 @@
+/* Giao diện màu/size và nút +/- dùng chung ba khu vực giỏ và sản phẩm. */
+.hd-variant-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 9px 0 10px
+}
+
+.hd-variant-controls label {
+  margin: 0
+}
+
+.hd-pill-select {
+  appearance: auto;
+  background: #f1f3f5;
+  color: #001a2d;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  padding: 7px 12px;
+  min-height: 36px;
+  max-width: 180px;
+  font-size: .88rem;
+  cursor: pointer
+}
+
+.hd-pill-select:focus-visible,
+.hd-stepper-button:focus-visible {
+  outline: 2px solid #78e723;
+  outline-offset: 2px
+}
+
+.hd-pill-select:disabled {
+  opacity: .65;
+  cursor: not-allowed
+}
+
+.hd-detail-variant {
+  gap: 12px;
+  margin: 20px 0 16px
+}
+
+.hd-detail-variant .hd-pill-select {
+  min-width: 120px;
+  background: #f4f6f8
+}
+
+.hd-variant-stock {
+  width: 100%;
+  color: #596e7a;
+  font-size: .8rem
+}
+
+.hd-stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d2d8dd;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  white-space: nowrap;
+  height: 39px;
+  vertical-align: middle
+}
+
+.hd-stepper-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  border: 0;
+  background: transparent;
+  color: #001a2d;
+  font-size: 1.2rem;
+  height: 100%;
+  padding: 0;
+  cursor: pointer
+}
+
+.hd-stepper-button:hover:not(:disabled) {
+  background: #edf2f5
+}
+
+.hd-stepper-button:disabled {
+  color: #a1aeb6;
+  cursor: not-allowed
+}
+
+.hd-stepper-value,
+.hd-stepper-value:focus {
+  width: 38px !important;
+  min-width: 38px !important;
+  max-width: 38px !important;
+  text-align: center;
+  padding: 0;
+  border: 0 !important;
+  background: transparent;
+  box-shadow: none !important;
+  outline: none;
+  font-weight: 600;
+  font-size: .92rem;
+  appearance: textfield;
+  -moz-appearance: textfield
+}
+
+.hd-stepper-value::-webkit-outer-spin-button,
+.hd-stepper-value::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0
+}
+
+.hd-mini-line .hd-variant-controls,
+.hd-cart-line .hd-variant-controls {
+  margin-top: 5px
+}
+
+.hd-mini-line .hd-pill-select {
+  max-width: 120px;
+  font-size: .79rem;
+  padding: 5px 7px;
+  min-height: 33px
+}
+
+.hd-mini-line .hd-stepper {
+  height: 35px
+}
+
+.hd-mini-line .hd-stepper-button {
+  flex-basis: 27px
+}
+
+.hd-mini-line .hd-stepper-value {
+  width: 30px !important;
+  min-width: 30px !important;
+  max-width: 30px !important
+}
+
+.hd-cart-purchase .hd-stepper,
+.hd-mini-purchase .hd-stepper {
+  flex-shrink: 0
+}
+
+@media(max-width:540px) {
+  .hd-detail-variant .hd-pill-select {
+    min-width: 100px
+  }
+
+  .hd-mini-line .hd-variant-controls {
+    gap: 5px
+  }
+}
+
+/* Dropdown bo tròn giống mẫu, dùng chung chi tiết SP / mini-cart / giỏ. */
+.hd-variant-controls label {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px
+}
+
+.hd-native-pill-select {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important
+}
+
+.hd-pill-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 11px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #f2f3f5;
+  color: #001a2d;
+  font-size: .86rem;
+  font-weight: 500;
+  line-height: 1.25;
+  padding: 8px 12px 8px 15px;
+  min-height: 36px;
+  max-width: 200px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, box-shadow .15s
+}
+
+.hd-pill-trigger:hover:not(:disabled),
+.hd-pill-trigger[aria-expanded="true"] {
+  background: #e9ecf0
+}
+
+.hd-pill-trigger:focus-visible {
+  outline: 2px solid #78e723;
+  outline-offset: 2px
+}
+
+.hd-pill-trigger:disabled {
+  opacity: .6;
+  cursor: not-allowed
+}
+
+.hd-pill-trigger-text {
+  overflow: hidden;
+  text-overflow: ellipsis
+}
+
+.hd-pill-chevron {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-right: 1.7px solid currentColor;
+  border-bottom: 1.7px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform .15s
+}
+
+.hd-pill-trigger[aria-expanded="true"] .hd-pill-chevron {
+  transform: rotate(225deg) translate(-2px, -1px)
+}
+
+.hd-pill-popover {
+  position: fixed;
+  z-index: 11000;
+  box-sizing: border-box;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid #ededee;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 26, 45, .13);
+  overscroll-behavior: contain
+}
+
+.hd-pill-option {
+  display: block;
+  width: 100%;
+  padding: 10px 13px;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  color: #293c49;
+  text-align: left;
+  font-size: .88rem;
+  cursor: pointer
+}
+
+.hd-pill-option:hover:not(:disabled),
+.hd-pill-option:focus-visible {
+  background: #f2f2f2;
+  outline: none
+}
+
+.hd-pill-option.is-selected {
+  background: #f0f0f0;
+  font-weight: 600
+}
+
+.hd-pill-option:disabled {
+  opacity: .35;
+  cursor: not-allowed
+}
+
+.hd-mini-line .hd-pill-trigger {
+  font-size: .78rem;
+  padding: 7px 10px;
+  max-width: 135px;
+  min-height: 33px
+}
+
+.hd-detail-variant .hd-pill-trigger {
+  min-width: 108px
+}
+
+@media(max-width:540px) {
+  .hd-pill-popover {
+    max-width: calc(100vw - 16px) !important
+  }
+}

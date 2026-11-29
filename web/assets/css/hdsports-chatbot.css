@@ -1,0 +1,377 @@
+
+/* =====================================================
+   HDSPORTS - CHATBOT C1
+   Giao diện độc lập, không ảnh hưởng website và Admin
+   ===================================================== */
+
+/* 1. Khung chatbot */
+.hd-chatbot {
+    position: fixed;
+    right: 22px;
+    bottom: 24px;
+    z-index: 1050;
+
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+
+    text-align: left;
+    word-spacing: normal;
+    letter-spacing: normal;
+}
+
+.hd-chatbot * {
+    box-sizing: border-box;
+}
+
+/* 2. Nút Hỗ trợ - kích thước nhỏ gọn */
+.hd-chatbot-launcher {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 42px;
+    padding: 9px 13px;
+
+    background: #001A2D;
+    color: #FFFFFF;
+
+    border: 2px solid #78E723;
+    border-radius: 999px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    box-shadow: 0 6px 18px rgba(0, 26, 45, 0.2);
+
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.hd-chatbot-launcher:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 26, 45, 0.25);
+}
+
+.hd-chatbot-launcher i {
+    font-size: 17px;
+    line-height: 1;
+    color: #78E723;
+}
+
+.hd-chatbot-launcher-label {
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* 3. Hiệu ứng focus bàn phím */
+.hd-chatbot-launcher:focus-visible,
+.hd-chatbot button:focus-visible,
+.hd-chatbot input:focus-visible {
+    outline: 3px solid #78E723;
+    outline-offset: 2px;
+}
+
+/* 4. Cửa sổ chatbot */
+.hd-chatbot-panel {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 13px);
+
+    width: min(380px, calc(100vw - 28px));
+    height: min(540px, calc(100dvh - 115px));
+
+    display: flex;
+    flex-direction: column;
+
+    background: #FFFFFF;
+    color: #1C2936;
+
+    border: 1px solid #D8E0E6;
+    border-radius: 18px;
+
+    overflow: hidden;
+    box-shadow: 0 18px 60px rgba(0, 26, 45, 0.21);
+}
+
+.hd-chatbot-panel[hidden] {
+    display: none !important;
+}
+
+/* 5. Header chatbot */
+.hd-chatbot-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 15px;
+
+    background: #001A2D;
+    color: #FFFFFF;
+
+    flex-shrink: 0;
+}
+
+.hd-chatbot-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 39px;
+    height: 39px;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+    background: #78E723;
+    color: #001A2D;
+
+    font-size: 20px;
+}
+
+.hd-chatbot-headings {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+
+    min-width: 0;
+    line-height: 1.45;
+}
+
+.hd-chatbot-headings strong {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.hd-chatbot-headings small {
+    font-size: 11px;
+    color: #E4EDF2;
+}
+
+.hd-chatbot-close {
+    background: transparent;
+    border: 0;
+    color: #FFFFFF;
+
+    font-size: 17px;
+    padding: 8px;
+
+    cursor: pointer;
+}
+
+/* 6. Vùng hiển thị hội thoại */
+.hd-chatbot-messages {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+
+    min-height: 0;
+    padding: 15px;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    background: #F7F9FB;
+
+    text-align: left;
+}
+
+/* 7. Bong bóng tin nhắn
+   SỬA LỖI GIÃN KHOẢNG CÁCH CHỮ */
+.hd-chatbot-bubble {
+    display: block;
+
+    width: fit-content;
+    max-width: 90%;
+
+    margin: 0;
+    padding: 10px 12px;
+
+    border-radius: 13px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    /* Không căn đều hai bên */
+    text-align: left !important;
+    text-align-last: left !important;
+
+    /* Không kéo giãn khoảng trắng */
+    word-spacing: normal !important;
+    letter-spacing: normal !important;
+
+    /* Xuống dòng tự nhiên */
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+
+    /* Tránh ảnh hưởng bởi CSS toàn website */
+    text-indent: 0;
+    text-transform: none;
+}
+
+/* Chữ đậm trong nội dung */
+.hd-chatbot-bubble strong {
+    font-weight: 700;
+    word-spacing: normal;
+    letter-spacing: normal;
+}
+
+/* Tin nhắn của bot */
+.hd-chatbot-bot {
+    align-self: flex-start;
+
+    background: #FFFFFF;
+    color: #213042;
+
+    border: 1px solid #E4E9EE;
+    border-bottom-left-radius: 4px;
+}
+
+/* Tin nhắn của khách */
+.hd-chatbot-user {
+    align-self: flex-end;
+
+    background: #001A2D;
+    color: #FFFFFF;
+
+    border-bottom-right-radius: 4px;
+}
+
+/* 8. Các nút câu hỏi nhanh */
+.hd-chatbot-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    padding: 9px 12px 3px;
+
+    background: #FFFFFF;
+}
+
+.hd-chatbot-quick button {
+    padding: 6px 9px;
+
+    font-family: inherit;
+    font-size: 11px;
+
+    border: 1px solid #CDDADD;
+    border-radius: 999px;
+
+    background: #F9FCF7;
+    color: #001A2D;
+
+    cursor: pointer;
+}
+
+.hd-chatbot-quick button:hover {
+    border-color: #78E723;
+    background: #F0FFE6;
+}
+
+/* 9. Cảnh báo bảo mật */
+.hd-chatbot-warning {
+    margin: 0;
+    padding: 5px 13px 7px;
+
+    background: #FFFFFF;
+    color: #667587;
+
+    font-size: 10px;
+    line-height: 1.45;
+
+    text-align: left;
+}
+
+/* 10. Form nhập tin nhắn */
+.hd-chatbot-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 0;
+    padding: 10px 12px;
+
+    border-top: 1px solid #E5EBF0;
+    background: #FFFFFF;
+}
+
+.hd-chatbot-form input[type="text"] {
+    flex: 1;
+    min-width: 0;
+
+    padding: 10px 13px;
+
+    border: 1px solid #DCE4E9;
+    border-radius: 999px;
+
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.hd-chatbot-form input[type="text"]:focus {
+    border-color: #78E723;
+}
+
+/* 11. Nút gửi */
+.hd-chatbot-form button {
+    display: grid;
+    place-items: center;
+
+    width: 39px;
+    height: 39px;
+
+    flex-shrink: 0;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: #001A2D;
+    color: #78E723;
+
+    cursor: pointer;
+}
+
+.hd-chatbot-form button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* 12. Giao diện điện thoại */
+@media (max-width: 600px) {
+    .hd-chatbot {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .hd-chatbot-panel {
+        width: min(380px, calc(100vw - 24px));
+        max-width: calc(100vw - 24px);
+        height: min(570px, calc(100dvh - 105px));
+    }
+
+    .hd-chatbot-launcher {
+        min-height: 40px;
+        padding: 8px 12px;
+        gap: 6px;
+    }
+
+    .hd-chatbot-launcher i {
+        font-size: 16px;
+    }
+
+    .hd-chatbot-launcher-label {
+        font-size: 11px;
+    }
+
+    .hd-chatbot-bubble {
+        max-width: 94%;
+        font-size: 12px;
+    }
+}

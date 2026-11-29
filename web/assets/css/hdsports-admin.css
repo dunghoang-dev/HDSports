@@ -1,0 +1,222 @@
+:root {
+    --hd-admin-navy: #001A2D;
+    --hd-admin-lime: #78E723;
+    --hd-admin-red: #BC0000;
+}
+
+.hd-admin-body {
+    background: #f5f7fa;
+    min-height: 100vh;
+    color: #142231;
+}
+
+.hd-admin-topbar {
+    background: var(--hd-admin-navy);
+    color: white;
+    min-height: 64px;
+}
+
+.hd-admin-brand {
+    color: white;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.hd-admin-brand span {
+    color: var(--hd-admin-lime);
+}
+
+.hd-admin-shop-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: .85rem;
+}
+
+.hd-admin-shop-link:hover {
+    color: var(--hd-admin-lime);
+}
+
+.hd-admin-username {
+    font-size: .85rem;
+}
+
+.hd-admin-layout {
+    min-height: calc(100vh - 112px);
+}
+
+.hd-admin-side {
+    background: transparent;
+    color: #001A2D;
+    width: 245px;
+    flex: 0 0 245px;
+}
+
+.hd-admin-nav-link {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    color: #ecf3f6;
+    text-decoration: none;
+    border-radius: 9px;
+    padding: .8rem .9rem;
+    font-weight: 500;
+    margin-bottom: .25rem;
+}
+
+.hd-admin-nav-link:hover,
+.hd-admin-nav-link.active {
+    background: #103349;
+    color: var(--hd-admin-lime);
+}
+
+.hd-admin-nav-link i {
+    font-size: 1.05rem;
+    min-width: 20px;
+}
+
+.hd-admin-main {
+    min-width: 0;
+    width: 100%;
+    padding: 1.5rem;
+}
+
+.hd-admin-stat {
+    background: white;
+    border-radius: 13px;
+    border: 1px solid #e3e7eb;
+    padding: 1.2rem;
+    min-height: 120px;
+}
+
+.hd-admin-stat h2 {
+    font-size: .87rem;
+    font-weight: 600;
+    color: #526271;
+}
+
+.hd-admin-stat .value {
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.hd-admin-price {
+    color: var(--hd-admin-red);
+    font-weight: 700;
+}
+
+.hd-admin-table-box {
+    background: white;
+    border: 1px solid #e3e7eb;
+    border-radius: 13px;
+    padding: 1.2rem;
+}
+
+.hd-admin-table-box h2 {
+    font-size: 1.05rem;
+    font-weight: 750;
+}
+
+.hd-admin-table-box .table th {
+    color: #566474;
+    font-size: .85rem;
+}
+
+.hd-admin-footer {
+    color: #5d6875;
+    background: #f5f7fa;
+}
+
+@media(max-width:991.98px) {
+    .hd-admin-side {
+        width: min(85vw, 300px);
+    }
+
+    .hd-admin-main {
+        padding: 1rem;
+    }
+}
+
+/* SỬA: Sidebar dạng các thẻ bo góc riêng, không còn phủ navy cả cột.
+   Desktop: cùng nền với vùng admin. Mobile: Bootstrap offcanvas nền sáng. */
+.hd-admin-body .offcanvas-lg.hd-admin-side {
+    --bs-offcanvas-bg: #f5f7fa;
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #001A2D !important;
+    border-right: 1px solid #e7edf1;
+}
+
+/* SỬA: Các mục menu có nền trắng, viền nhẹ, bóng mềm, bo góc 16px. */
+.hd-admin-body .hd-admin-side .hd-admin-nav-link,
+.hd-admin-body .hd-admin-side .hd-admin-nav-link:link,
+.hd-admin-body .hd-admin-side .hd-admin-nav-link:visited {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    background: #ffffff !important;
+    color: #17354a !important;
+    border: 1px solid #e4eaf0;
+    border-radius: 16px;
+    box-shadow: 0 2px 6px rgba(0, 26, 45, .035);
+    padding: .85rem .95rem;
+    margin-bottom: .65rem;
+    text-decoration: none;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: background-color .18s ease, border-color .18s ease,
+        box-shadow .18s ease, transform .18s ease;
+}
+
+/* SỬA: Hover làm nổi từng mục, không đổi nền toàn sidebar. */
+.hd-admin-body .hd-admin-side .hd-admin-nav-link:hover,
+.hd-admin-body .hd-admin-side .hd-admin-nav-link:focus-visible {
+    background: #edf9e7 !important;
+    color: #001A2D !important;
+    border-color: #b9e6a7 !important;
+    box-shadow: 0 5px 12px rgba(0, 26, 45, .08);
+    transform: translateY(-1px);
+}
+
+/* SỬA: Chỉ mục được chọn có nền navy và chữ xanh lá. */
+.hd-admin-body .hd-admin-side .hd-admin-nav-link.active,
+.hd-admin-body .hd-admin-side .hd-admin-nav-link.active:link,
+.hd-admin-body .hd-admin-side .hd-admin-nav-link.active:visited,
+.hd-admin-body .hd-admin-side .hd-admin-nav-link.active:hover,
+.hd-admin-body .hd-admin-side .hd-admin-nav-link.active:focus-visible {
+    background: #001A2D !important;
+    color: #78E723 !important;
+    border-color: #001A2D !important;
+    box-shadow: 0 6px 16px rgba(0, 26, 45, .16);
+    transform: none;
+}
+
+.hd-admin-body .hd-admin-side .hd-admin-nav-link i {
+    min-width: 20px;
+    font-size: 1.12rem;
+}
+
+/* SỬA: Offcanvas trên điện thoại cũng đồng bộ nền sáng. */
+.hd-admin-body .hd-admin-side .offcanvas-header {
+    color: #001A2D !important;
+}
+
+.hd-admin-body .hd-admin-side .offcanvas-header .btn-close {
+    filter: none;
+}
+
+@media (max-width: 991.98px) {
+    .hd-admin-body .offcanvas-lg.hd-admin-side {
+        background: #f5f7fa !important;
+        background-color: #f5f7fa !important;
+        border-right: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hd-admin-body .hd-admin-side .hd-admin-nav-link {
+        transition: none;
+    }
+}

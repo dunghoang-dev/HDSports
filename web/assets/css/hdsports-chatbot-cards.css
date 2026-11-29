@@ -1,0 +1,158 @@
+/* Product Card extension for HDSports C3. Does not override existing chat layout. */
+.hd-chatbot-product-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    align-self: stretch
+}
+
+.hd-chatbot-product-card {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 10px;
+    padding: 11px;
+    background: #fff;
+    border: 1px solid #dce5eb;
+    border-radius: 13px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0, 26, 45, .035)
+}
+
+.hd-chatbot-product-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #edf5f0;
+    color: #138053;
+    font-size: 21px
+}
+
+.hd-chatbot-product-body {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px
+}
+
+.hd-chatbot-product-name {
+    font-size: 12px;
+    line-height: 1.45;
+    color: #001A2D;
+    overflow-wrap: anywhere
+}
+
+.hd-chatbot-product-price {
+    font-size: 14px;
+    font-weight: 750;
+    color: #bc0000
+}
+
+.hd-chatbot-product-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px
+}
+
+.hd-chatbot-product-tags span {
+    font-size: 10px;
+    color: #284153;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: #f0f3f5
+}
+
+.hd-chatbot-product-bottom {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-top: 1px solid #eef1f3;
+    padding-top: 8px
+}
+
+.hd-chatbot-product-stock {
+    font-size: 10px;
+    color: #267d4c
+}
+
+.hd-chatbot-product-link {
+    font-size: 11px;
+    font-weight: 700;
+    color: #005580;
+    text-decoration: none
+}
+
+.hd-chatbot-product-link:hover {
+    text-decoration: underline;
+    color: #001A2D
+}
+
+.hd-chatbot-product-note {
+    align-self: flex-start;
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.45;
+    color: #71808e;
+    text-align: left
+}
+
+/* Prior C1 welcome message contained indentation. Normalize HTML whitespace. */
+.hd-chatbot .hd-chatbot-bubble {
+    white-space: normal !important;
+    text-align: left !important;
+    text-align-last: left !important;
+    word-spacing: normal !important
+}
+
+@media(max-width:600px) {
+    .hd-chatbot-product-card {
+        padding: 9px;
+        gap: 8px
+    }
+
+    .hd-chatbot-product-bottom {
+        gap: 5px
+    }
+}
+
+/* C3: actual product thumbnails, same frame for uploaded and static images */
+.hd-chatbot-product-card {
+    grid-template-columns: 68px minmax(0, 1fr);
+    align-items: start;
+}
+
+.hd-chatbot-product-icon {
+    width: 68px;
+    height: 68px;
+    overflow: hidden;
+    background: #f7f8fa;
+    border: 1px solid #edf0f3;
+    color: #81909e;
+    font-size: 22px;
+}
+
+.hd-chatbot-product-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    padding: 3px;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+    .hd-chatbot-product-card {
+        grid-template-columns: 62px minmax(0, 1fr);
+    }
+
+    .hd-chatbot-product-icon {
+        width: 62px;
+        height: 62px;
+    }
+}

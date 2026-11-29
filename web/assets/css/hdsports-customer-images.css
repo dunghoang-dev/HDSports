@@ -1,0 +1,390 @@
+
+/* =====================================================
+   HDSPORTS - CUSTOMER IMAGE DISPLAY
+   ===================================================== */
+
+/* =====================================================
+   1. BANNER TRANG CHỦ
+   Hiển thị toàn bộ ảnh, không cắt nội dung
+   ===================================================== */
+
+#hdBannerCarousel {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+#hdBannerCarousel .carousel-inner {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+#hdBannerCarousel .carousel-item {
+    width: 100%;
+    height: auto !important;
+}
+
+#hdBannerCarousel .carousel-item > a {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: auto !important;
+
+    /* Không ép tỉ lệ khung */
+    aspect-ratio: auto !important;
+
+    overflow: hidden;
+    border-radius: 16px;
+    background: transparent;
+}
+
+/* Loại bỏ lớp nền mờ từ CSS cũ */
+#hdBannerCarousel .carousel-item > a::before,
+#hdBannerCarousel .carousel-item > a::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    background-image: none !important;
+}
+
+/* Hiển thị toàn bộ ảnh banner */
+#hdBannerCarousel img.hd-banner {
+    display: block;
+
+    width: 100% !important;
+    height: auto !important;
+
+    max-width: 100%;
+    max-height: none !important;
+
+    aspect-ratio: auto !important;
+
+    /* Giữ nguyên toàn bộ nội dung ảnh */
+    object-fit: contain !important;
+    object-position: center center !important;
+
+    margin: 0 auto;
+    padding: 0;
+
+    border-radius: 16px;
+    background: transparent;
+}
+
+/* Giữ nút điều hướng nằm giữa banner */
+#hdBannerCarousel .carousel-control-prev,
+#hdBannerCarousel .carousel-control-next {
+    z-index: 3;
+}
+
+/* Giữ các dấu chỉ trang nằm phía dưới ảnh */
+#hdBannerCarousel .carousel-indicators {
+    z-index: 3;
+}
+
+/* =====================================================
+   2. ẢNH DANH MỤC THỂ THAO
+   Khung ảnh dọc 3:5
+   ===================================================== */
+
+.hd-section-image {
+    display: block;
+
+    width: 100%;
+
+    /* Ép khung ảnh theo tỉ lệ dọc 3:5 */
+    aspect-ratio: 3 / 5;
+
+    /*
+     * Đặt chiều cao theo tỉ lệ khung.
+     * Không sử dụng height: auto vì ảnh gốc
+     * có thể giữ tỉ lệ nội tại thay vì 3:5.
+     */
+    height: auto;
+
+    /* Loại bỏ giới hạn chiều cao cũ */
+    min-height: 0 !important;
+    max-height: none !important;
+
+    /*
+     * Hiển thị đầy đủ ảnh gốc.
+     * Nếu ảnh không đúng tỉ lệ 3:5,
+     * có thể xuất hiện khoảng trống.
+     */
+    object-fit: contain;
+    object-position: center center;
+
+    border-radius: 12px;
+    background-color: #f7f8fa;
+}
+
+/* Căn giữa ảnh cầu lông */
+.hd-section-image[src*="cau-long"] {
+    object-position: center center;
+}
+
+/* =====================================================
+   3. ẢNH TRÒN - TÌM KIẾM PHỔ BIẾN
+   ===================================================== */
+
+.hd-popular img {
+    display: block;
+
+    width: min(100%, 150px);
+    height: auto;
+
+    aspect-ratio: 1 / 1;
+
+    margin-inline: auto;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+    object-position: center center;
+}
+
+/* =====================================================
+   4. ẢNH DANH SÁCH SẢN PHẨM
+   ===================================================== */
+
+.hd-product-image {
+    display: flex !important;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    background: #f7f8fa;
+    overflow: hidden;
+}
+
+.hd-product-image > img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    aspect-ratio: auto;
+
+    object-fit: contain;
+    object-position: center center;
+
+    padding: 9px;
+}
+
+/* =====================================================
+   5. ẢNH CHI TIẾT SẢN PHẨM
+   ===================================================== */
+
+img.hd-detail-image {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: contain;
+    object-position: center center;
+
+    background: #f7f8fa;
+
+    border-radius: 12px;
+    padding: 12px;
+}
+
+/* =====================================================
+   6. ẢNH GỢI Ý TÌM KIẾM
+   ===================================================== */
+
+.hd-suggestion-item img {
+    display: block;
+
+    width: 56px;
+    height: 56px;
+
+    object-fit: contain;
+    object-position: center center;
+
+    background: #f7f8fa;
+}
+
+/* =====================================================
+   7. ẢNH MINI-CART
+   ===================================================== */
+
+.hd-mini-photo {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.hd-mini-line .hd-mini-photo img,
+.hd-mini-cart .hd-mini-photo img {
+    display: block;
+
+    width: 75px;
+    height: 75px;
+
+    object-fit: contain;
+    object-position: center center;
+
+    background: #f7f8fa;
+
+    border-radius: 9px;
+}
+
+/* =====================================================
+   8. ẢNH GIỎ HÀNG VÀ CHECKOUT
+   ===================================================== */
+
+img.hd-cart-photo {
+    display: block;
+
+    width: 76px;
+    height: 76px;
+
+    object-fit: contain;
+    object-position: center center;
+
+    background: #f7f8fa;
+
+    border-radius: 9px;
+    flex-shrink: 0;
+}
+
+/* =====================================================
+   9. ẢNH CHI TIẾT ĐƠN HÀNG
+   ===================================================== */
+
+img.hd-order-item-photo,
+.hd-order-detail img[width="72"][height="72"] {
+    display: block;
+
+    width: 72px;
+    height: 72px;
+
+    object-fit: contain;
+    object-position: center center;
+
+    background: #f7f8fa;
+
+    border-radius: 9px;
+    flex-shrink: 0;
+}
+
+/* =====================================================
+   10. CẢM NHẬN KHÁCH HÀNG
+   Giữ màu nguyên bản của ảnh
+   ===================================================== */
+
+.hd-testimonial img {
+    display: block;
+
+    width: 96px;
+    height: 96px;
+
+    object-fit: cover;
+    object-position: center center;
+
+    border-radius: 50%;
+
+    filter: none !important;
+    -webkit-filter: none !important;
+
+    opacity: 1;
+}
+
+/* =====================================================
+   11. RESPONSIVE - TABLET
+   ===================================================== */
+
+@media (max-width: 991.98px) {
+
+    /* Ảnh danh mục vẫn giữ khung 3:5 */
+    .hd-section-image {
+        aspect-ratio: 3 / 5;
+        min-height: 0 !important;
+        max-height: none !important;
+    }
+}
+
+/* =====================================================
+   12. RESPONSIVE - MOBILE
+   ===================================================== */
+
+@media (max-width: 767.98px) {
+
+    /* Banner giữ nguyên tỉ lệ ảnh gốc */
+    #hdBannerCarousel .carousel-item > a {
+        width: 100%;
+        height: auto !important;
+        aspect-ratio: auto !important;
+    }
+
+    #hdBannerCarousel img.hd-banner {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: auto !important;
+
+        object-fit: contain !important;
+        object-position: center !important;
+    }
+
+    /* Không giới hạn chiều cao ảnh danh mục */
+    .hd-section-image {
+        aspect-ratio: 3 / 5;
+        min-height: 0 !important;
+        max-height: none !important;
+    }
+
+    .hd-popular img {
+        width: min(100%, 112px);
+    }
+}
+
+/* =====================================================
+   13. RESPONSIVE - MOBILE NHỎ
+   ===================================================== */
+
+@media (max-width: 575.98px) {
+
+    .hd-section-image {
+        width: 100%;
+        aspect-ratio: 3 / 5;
+
+        min-height: 0 !important;
+        max-height: none !important;
+
+        border-radius: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #hdBannerCarousel,
+    #hdBannerCarousel .carousel-inner,
+    #hdBannerCarousel .carousel-item > a {
+        border-radius: 10px;
+    }
+
+    #hdBannerCarousel img.hd-banner {
+        border-radius: 10px;
+    }
+
+    .hd-mini-line .hd-mini-photo img,
+    .hd-mini-cart .hd-mini-photo img {
+        width: 56px;
+        height: 56px;
+    }
+
+    img.hd-cart-photo {
+        width: 64px;
+        height: 64px;
+    }
+}
