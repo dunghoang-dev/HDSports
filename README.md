@@ -1,8 +1,6 @@
-<div align="center">
-
 # 🏆 HDSports
 
-### Hệ thống bán hàng dụng cụ và thời trang thể thao — Java Web
+**Hệ thống bán hàng dụng cụ và thời trang thể thao — Java Web**
 
 **Java 21 · Servlet/JSP · Tomcat 10.1 · JDBC · MySQL/MariaDB · Bootstrap · Ollama (tùy chọn)**
 
@@ -14,6 +12,7 @@
 
 Dự án chạy bằng **Apache Tomcat**, sử dụng **MySQL/MariaDB** qua JDBC/JNDI. **GitHub chỉ lưu trữ mã nguồn; GitHub Pages không chạy được Servlet/JSP hoặc database**.
 
+> [!NOTE]
 > **Lưu ý về thanh toán:** VNPAY đang tích hợp ở **môi trường Sandbox** dành cho thử nghiệm. Không thực hiện giao dịch thu tiền thật. Chức năng IPN cần endpoint HTTPS công khai có thể truy cập từ máy chủ VNPAY; `localhost` không nhận được IPN trực tiếp.
 
 ## ✨ Tính năng
@@ -45,7 +44,7 @@ Dự án chạy bằng **Apache Tomcat**, sử dụng **MySQL/MariaDB** qua JDBC
 ## 🧰 Công nghệ sử dụng
 
 | Thành phần | Công nghệ |
-|---|---|
+| :--- | :--- |
 | Ngôn ngữ | Java 21 |
 | Backend | Jakarta Servlet/JSP, JSTL; Jakarta EE Web 10 |
 | Máy chủ | Apache Tomcat 10.1.x |
@@ -64,28 +63,28 @@ Dự án chạy bằng **Apache Tomcat**, sử dụng **MySQL/MariaDB** qua JDBC
 ```text
 HDSports/
 ├── src/java/
-│   ├── controller/          # Servlet khách hàng, checkout, VNPAY, chatbot
-│   │   └── admin/           # Servlet quản trị
+│   ├── controller/           # Servlet khách hàng, checkout, VNPAY, chatbot
+│   │   └── admin/            # Servlet quản trị
 │   ├── data/
-│   │   ├── dao/             # Interface truy xuất dữ liệu
-│   │   ├── impl/            # JDBC implementation
-│   │   ├── driver/          # JNDI DataSource
+│   │   ├── dao/              # Interface truy xuất dữ liệu
+│   │   ├── impl/             # JDBC implementation
+│   │   ├── driver/           # JNDI DataSource
 │   │   └── utils/
-│   ├── filter/              # Auth, Admin, CSRF, Encoding
-│   ├── listener/            # Khởi tạo dữ liệu dùng chung
+│   ├── filter/               # Auth, Admin, CSRF, Encoding
+│   ├── listener/             # Khởi tạo dữ liệu dùng chung
 │   ├── model/
-│   ├── payment/             # VNPAY, quản lý giao dịch
-│   └── service/             # Chatbot và xử lý nghiệp vụ
+│   ├── payment/              # VNPAY, quản lý giao dịch
+│   └── service/              # Chatbot và xử lý nghiệp vụ
 ├── web/
-│   ├── assets/              # CSS, JS, SVG, ảnh giao diện và sản phẩm mẫu
-│   ├── META-INF/           # Cấu hình JNDI local (không commit secret)
+│   ├── assets/               # CSS, JS, SVG, ảnh giao diện và sản phẩm mẫu
+│   ├── META-INF/             # Cấu hình JNDI local (không commit secret)
 │   └── WEB-INF/
-│       ├── inc/             # Component JSP, navbar, footer, chatbot
-│       ├── views/           # JSP khách hàng và quản trị
+│       ├── inc/              # Component JSP, navbar, footer, chatbot
+│       ├── views/            # JSP khách hàng và quản trị
 │       └── web.xml
-├── test/test/               # Các bài kiểm thử chatbot
-├── uploads/                 # Ảnh Admin tải lên tại runtime (không commit)
-├── nbproject/               # Cấu hình dự án NetBeans
+├── test/test/                # Các bài kiểm thử chatbot
+├── uploads/                  # Ảnh Admin tải lên tại runtime (không commit)
+├── nbproject/                # Cấu hình dự án NetBeans
 └── build.xml
 ```
 
@@ -96,16 +95,20 @@ HDSports/
 - JDK **21**.
 - **Apache NetBeans** và **Tomcat 10.1.x** (Servlet/Jakarta EE 10).
 - **MySQL hoặc MariaDB** đang chạy (ví dụ qua XAMPP).
-- Các JAR tương ứng: `jakarta.servlet.jsp.jstl-3.0.1.jar`, `jakarta.servlet.jsp.jstl-api-3.0.2.jar`, `jbcrypt-0.4.jar`, `mysql-connector-j-8.4.0.jar`.
+- Các thư viện JAR tương ứng:
+  - `jakarta.servlet.jsp.jstl-3.0.1.jar`
+  - `jakarta.servlet.jsp.jstl-api-3.0.2.jar`
+  - `jbcrypt-0.4.jar`
+  - `mysql-connector-j-8.4.0.jar`
 - Internet cho các tài nguyên CDN và VNPAY Sandbox; chatbot cơ bản Java/MySQL không yêu cầu API AI.
 
 ### 2. Lấy mã nguồn
 
 ```bash
-git clone https://github.com/<GITHUB_USERNAME>/<REPOSITORY_NAME>.git
+git clone https://github.com/GITHUB_USERNAME/REPOSITORY_NAME.git
 ```
 
-Mở thư mục `HDSports` bằng **NetBeans → File → Open Project**. Thay `<GITHUB_USERNAME>` và `<REPOSITORY_NAME>` bằng tên repository thật.
+Mở thư mục `HDSports` bằng **NetBeans → File → Open Project**. Thay `GITHUB_USERNAME` và `REPOSITORY_NAME` bằng tên repository thật.
 
 ### 3. Chuẩn bị database
 
@@ -129,7 +132,10 @@ Sao chép tệp mẫu `web/META-INF/context.example.xml` thành `web/META-INF/co
     password="YOUR_DB_PASSWORD" />
 ```
 
-**Không commit `context.xml` chứa thông tin thật.** Bảo đảm JDBC driver được Tomcat ứng dụng nạp đúng. Tên JNDI dùng trong chương trình là `java:comp/env/jdbc/hdsports`.
+> [!WARNING]
+> **Không commit `context.xml` chứa thông tin thật.**
+
+Bảo đảm JDBC driver được Tomcat ứng dụng nạp đúng. Tên JNDI dùng trong chương trình là `java:comp/env/jdbc/hdsports`.
 
 ### 5. Cấu hình thư viện Java
 
@@ -144,21 +150,30 @@ Trong **NetBeans → Project Properties → Libraries**, sửa các đường d�
 
 ### 7. Ảnh upload
 
-Ảnh tĩnh đi cùng mã nguồn đặt tại `web/assets/images/`. Ảnh do Admin tải lên được lưu bên ngoài `web`, ở các thư mục `uploads/products/`, `uploads/categories/`, `uploads/brands/`; các Servlet ảnh phục vụ ảnh theo đường dẫn ứng dụng. Thư mục `uploads/` được loại khỏi Git để tránh commit dữ liệu phát sinh. Nếu database tham chiếu ảnh upload, cần cung cấp riêng các ảnh demo được phép công bố.
+Ảnh tĩnh đi cùng mã nguồn đặt tại `web/assets/images/`.
+
+Ảnh do Admin tải lên được lưu bên ngoài `web`:
+
+- `uploads/products/`
+- `uploads/categories/`
+- `uploads/brands/`
+
+Các Servlet ảnh phục vụ ảnh theo đường dẫn ứng dụng. Thư mục `uploads/` được loại khỏi Git để tránh commit dữ liệu phát sinh. Nếu database tham chiếu ảnh upload, cần cung cấp riêng các ảnh demo được phép công bố.
 
 ## 💳 VNPAY Sandbox (tùy chọn)
 
 Tích hợp VNPAY đọc cấu hình từ **biến môi trường** hoặc Java system properties; không đặt mã bí mật trong Git:
 
 | Biến môi trường | Ý nghĩa |
-|---|---|
+| :--- | :--- |
 | `HDSPORTS_VNPAY_TMN_CODE` | Mã website Sandbox |
 | `HDSPORTS_VNPAY_HASH_SECRET` | Khóa ký giao dịch (bí mật) |
 | `HDSPORTS_VNPAY_PUBLIC_BASE_URL` | HTTPS public base URL, kết thúc bằng `/HDSports` |
 
 Ví dụ cấu hình URL công khai (minh họa): `https://your-host.example/HDSports`.
 
-**Lưu ý:** `VnpayConfig.requireConfigured()` yêu cầu URL HTTPS công khai kết thúc `/HDSports`; vì vậy chỉ chạy localhost mà không có URL công khai hợp lệ thì **không thể hoàn thành đầy đủ luồng VNPAY hiện tại**. IPN phải truy cập được từ máy chủ VNPAY. Không coi callback trình duyệt là bằng chứng thanh toán cuối cùng.
+> [!IMPORTANT]
+> **Lưu ý:** `VnpayConfig.requireConfigured()` yêu cầu URL HTTPS công khai kết thúc `/HDSports`; vì vậy chỉ chạy localhost mà không có URL công khai hợp lệ thì **không thể hoàn thành đầy đủ luồng VNPAY hiện tại**. IPN phải truy cập được từ máy chủ VNPAY. Không coi callback trình duyệt là bằng chứng thanh toán cuối cùng.
 
 ## 🤖 Bật Ollama local (tùy chọn)
 
@@ -207,4 +222,4 @@ Các file kiểm thử chatbot nằm ở `test/test/`:
 
 ---
 
-<div align="center">HDSports · Java Web · Dự án học tập</div>
+*HDSports · Java Web · Dự án học tập*
