@@ -1,6 +1,9 @@
 package data.utils;
+
 public final class Constants {
-    private Constants(){}
+    private Constants() {
+    }
+
     public static final int PAGE_SIZE = 12;
     public static final int MAX_CART_QUANTITY = 99;
     public static final String SESSION_USER = "currentUser";

@@ -89,7 +89,7 @@ public final class AdminBrandServlet extends HttpServlet {
                 dao.saveBrand(x);
             } else
                 throw new IllegalArgumentException("Thao tác không hợp lệ");
-            // SỬA: làm mới menu trang khách sau khi cập nhật database.
+            // Làm mới menu trang khách sau khi cập nhật database.
             AppInit.refreshMenu(getServletContext());
             FlashUtil.put(req, "success", "Đã cập nhật thương hiệu thành công");
 

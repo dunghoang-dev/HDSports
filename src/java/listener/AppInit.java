@@ -21,7 +21,7 @@ public class AppInit implements ServletContextListener {
     @Override
     public void contextInitialized(ServletContextEvent event) {
         try {
-            // SỬA A2: nhãn/màu dùng chung cho Admin và khách.
+            // Nhãn/màu dùng chung cho Admin và khách.
             event.getServletContext().setAttribute("orderStatusLabels", OrderStatusUtil.labels());
             event.getServletContext().setAttribute("orderStatusClasses", OrderStatusUtil.classes());
             refreshMenu(event.getServletContext());

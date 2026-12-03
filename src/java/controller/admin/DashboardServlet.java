@@ -13,7 +13,7 @@ import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-@WebServlet(urlPatterns = {"/admin", "/admin/"})
+@WebServlet(urlPatterns = { "/admin", "/admin/" })
 public class DashboardServlet extends HttpServlet {
     private static final Logger LOG = Logger.getLogger(DashboardServlet.class.getName());
 

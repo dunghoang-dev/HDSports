@@ -15,8 +15,7 @@ import model.User;
 public class OrdersServlet extends HttpServlet {
     private static final Logger LOG = Logger.getLogger(OrdersServlet.class.getName());
 
-    // SỬA A2: khách chỉ hủy đơn của chính mình đang pending, dùng chung DAO với
-    // Admin.
+    // Khách chỉ hủy đơn của chính mình đang pending, dùng chung DAO với Admin.
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException {
         User user = (User) req.getSession().getAttribute(Constants.SESSION_USER);

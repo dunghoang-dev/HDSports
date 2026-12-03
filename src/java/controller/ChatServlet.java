@@ -12,7 +12,7 @@ import service.ChatCatalogService;
 import service.OllamaIntentClient;
 import service.ChatOrderService;
 
-/** C4: Endpoint chatbot, MySQL + AI Ollama cục bộ tùy chọn. */
+/** Endpoint chatbot, MySQL + AI Ollama cục bộ tùy chọn. */
 @WebServlet("/chat")
 public class ChatServlet extends HttpServlet {
     private static final int MAX_LENGTH = 400;
@@ -47,16 +47,14 @@ public class ChatServlet extends HttpServlet {
             }
             counter[1]++;
         }
-        // Mandatory server-side checks before any Ollama request.
-        // Do not log or persist raw messages.
+
         String blocked = ChatService.mandatoryReplyIfAny(message);
         if (blocked != null) {
             send(res, true, blocked);
             return;
         }
         try {
-            // C5: order requests are handled in Java, before product search or Ollama.
-            // This path never trusts user IDs or account information from the request.
+
             if (ChatOrderService.isOrderQuestion(message)) {
                 sendOrders(res, ChatOrderService.lookup(message, session, req.getContextPath()));
                 return;
@@ -67,8 +65,6 @@ public class ChatServlet extends HttpServlet {
                 return;
             }
 
-            // C4: local Ollama is optional. Its output is only a trusted ENUM
-            // after validation, NEVER a customer-visible AI-generated claim.
             String intent = OllamaIntentClient.classify(message);
             if ("product".equals(intent)) {
                 sendCatalog(res, ChatCatalogService.search(message, req.getContextPath()));
@@ -96,7 +92,6 @@ public class ChatServlet extends HttpServlet {
         res.getWriter().write("{\"ok\":" + ok + ",\"message\":\"" + jsonEscape(message) + "\"}");
     }
 
-    /** Serialize a small, fixed schema; never produce HTML from database text. */
     private static void sendCatalog(HttpServletResponse res, ChatCatalogService.Result result)
             throws IOException {
         StringBuilder json = new StringBuilder(256);
@@ -128,10 +123,6 @@ public class ChatServlet extends HttpServlet {
         res.getWriter().write(json.toString());
     }
 
-    /**
-     * C5: only owner-scoped order fields are serialized. No addresses, phone or
-     * email.
-     */
     private static void sendOrders(HttpServletResponse res, ChatOrderService.Result result)
             throws IOException {
         StringBuilder json = new StringBuilder(256);

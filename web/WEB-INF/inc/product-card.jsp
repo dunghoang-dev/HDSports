@@ -33,17 +33,17 @@
                   </span></div>
               </c:if>
             </div>
-            <%-- Thêm nhanh 1 chiếc: server chọn variant còn hàng đầu tiên theo ID. --%>
-              <form class="hd-card-quick-add mt-2 ms-auto" action="${pageContext.request.contextPath}/cart"
-                method="post" data-hd-quick-add>
-                <input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
-                <input type="hidden" name="action" value="quick-add">
-                <input type="hidden" name="productId" value="${item.id}">
-                <input type="hidden" name="quantity" value="1">
-                <input type="hidden" name="quick" value="1">
-                <button class="hd-card-cart" type="submit" aria-label="Thêm nhanh 1 sản phẩm vào giỏ"
-                  title="Thêm nhanh một sản phẩm (chọn size/màu còn hàng đầu tiên)"><i
-                    class="bi bi-bag-plus"></i></button>
-              </form>
+
+            <form class="hd-card-quick-add mt-2 ms-auto" action="${pageContext.request.contextPath}/cart" method="post"
+              data-hd-quick-add>
+              <input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
+              <input type="hidden" name="action" value="quick-add">
+              <input type="hidden" name="productId" value="${item.id}">
+              <input type="hidden" name="quantity" value="1">
+              <input type="hidden" name="quick" value="1">
+              <button class="hd-card-cart" type="submit" aria-label="Thêm nhanh 1 sản phẩm vào giỏ"
+                title="Thêm nhanh một sản phẩm (chọn size/màu còn hàng đầu tiên)"><i
+                  class="bi bi-bag-plus"></i></button>
+            </form>
           </div>
         </article>

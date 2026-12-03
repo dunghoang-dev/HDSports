@@ -4,20 +4,11 @@
             <header class="hd-header sticky-top">
                 <nav class="navbar navbar-expand-lg navbar-dark hd-navbar" aria-label="Điều hướng chính">
                     <div class="container-xl">
-<!--                        <a class="navbar-brand" href="${pageContext.request.contextPath}/home"><img
-                                src="${pageContext.request.contextPath}/assets/icon/logo.svg" width="146" height="43"
-                                alt="HDSports"></a>-->
-                        
-                            <a class="navbar-brand hd-navbar-brand"
-                               href="${pageContext.request.contextPath}/home"
-                               aria-label="HDSports - Trang chủ">
-                                <img
-                                    src="${pageContext.request.contextPath}/assets/icon/logo.svg"
-                                    class="hd-navbar-logo"
-                                    alt="HDSports"
-                                    width="231"
-                                    height="68">
-                            </a>
+                        <a class="navbar-brand hd-navbar-brand" href="${pageContext.request.contextPath}/home"
+                            aria-label="HDSports - Trang chủ">
+                            <img src="${pageContext.request.contextPath}/assets/icon/logo.svg" class="hd-navbar-logo"
+                                alt="HDSports" width="231" height="68">
+                        </a>
 
                         <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
                             data-bs-target="#hdMobileNav" aria-controls="hdMobileNav" aria-label="Mở menu"><span
@@ -85,24 +76,27 @@
                                                         <c:out value="${sessionScope.currentUser.name}" />
                                                     </span></li>
                                                 <%-- SỬA A1: liên kết quản trị chỉ hiện với admin. --%>
-                                                <c:if test="${sessionScope.currentUser.role eq 'admin'}">
-                                                    <li><a class="dropdown-item fw-semibold"
-                                                        href="${pageContext.request.contextPath}/admin">Trang quản trị</a></li>
-                                                </c:if>
-                                                <li><a class="dropdown-item"
-                                                        href="${pageContext.request.contextPath}/profile">Tài khoản</a>
-                                                </li>
-                                                <li><a class="dropdown-item"
-                                                        href="${pageContext.request.contextPath}/orders">Đơn hàng của
-                                                        tôi</a></li>
-                                                <li>
-                                                    <form method="post"
-                                                        action="${pageContext.request.contextPath}/logout"><input
-                                                            type="hidden" name="_csrf"
-                                                            value="${sessionScope.csrfToken}"><button
-                                                            class="dropdown-item" type="submit">Đăng xuất</button>
-                                                    </form>
-                                                </li>
+                                                    <c:if test="${sessionScope.currentUser.role eq 'admin'}">
+                                                        <li><a class="dropdown-item fw-semibold"
+                                                                href="${pageContext.request.contextPath}/admin">Trang
+                                                                quản trị</a></li>
+                                                    </c:if>
+                                                    <li><a class="dropdown-item"
+                                                            href="${pageContext.request.contextPath}/profile">Tài
+                                                            khoản</a>
+                                                    </li>
+                                                    <li><a class="dropdown-item"
+                                                            href="${pageContext.request.contextPath}/orders">Đơn hàng
+                                                            của
+                                                            tôi</a></li>
+                                                    <li>
+                                                        <form method="post"
+                                                            action="${pageContext.request.contextPath}/logout"><input
+                                                                type="hidden" name="_csrf"
+                                                                value="${sessionScope.csrfToken}"><button
+                                                                class="dropdown-item" type="submit">Đăng xuất</button>
+                                                        </form>
+                                                    </li>
                                             </ul>
                                         </div>
                                     </c:when>

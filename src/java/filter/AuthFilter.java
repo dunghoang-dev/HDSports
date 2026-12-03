@@ -30,7 +30,7 @@ public class AuthFilter implements Filter {
 
         if (cached != null) {
             try {
-                // SỬA A6: không chỉ tin active ở session; đọc từ DB cho mỗi request bảo vệ.
+                // Không chỉ tin active ở session; đọc từ DB cho mỗi request bảo vệ.
                 User current = Database.getUserDao().findById(cached.getId());
                 if (current != null && current.isActive()) {
                     // Đồng bộ dữ liệu không nhạy cảm; tuyệt đối không lưu mật khẩu vào session.

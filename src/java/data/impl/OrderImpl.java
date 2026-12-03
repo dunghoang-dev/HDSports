@@ -1,13 +1,13 @@
 package data.impl;
 
 import data.dao.OrderDao;
+import data.driver.DataSourceProvider;
 import data.utils.OrderStatusUtil;
 import data.utils.SqlUtil;
-import data.driver.DataSourceProvider;
-import model.Order;
-import model.OrderItem;
 import java.sql.*;
 import java.util.*;
+import model.Order;
+import model.OrderItem;
 
 public class OrderImpl implements OrderDao {
     private Order map(ResultSet r) throws SQLException {
@@ -35,7 +35,6 @@ public class OrderImpl implements OrderDao {
         return o;
     }
 
-    // SỬA A2: Thống nhất cách đọc chi tiết đơn cho cả Admin và khách.
     private void loadItems(Connection c, Order o) throws SQLException {
         List<OrderItem> items = new ArrayList<>();
         try (PreparedStatement p = c.prepareStatement(
@@ -80,7 +79,6 @@ public class OrderImpl implements OrderDao {
         }
     }
 
-    // SỬA A4+: giữ phương thức A2 cũ để không ảnh hưởng caller khác.
     @Override
     public long countAdmin(String status, String keyword) throws SQLException {
         return countAdmin(status, keyword, "", null, null);
@@ -168,8 +166,8 @@ public class OrderImpl implements OrderDao {
         try (Connection c = DataSourceProvider.getConnection()) {
             c.setAutoCommit(false);
             try {
-                // SỬA A2: dùng cùng thứ tự khóa như IPN (transaction -> order)
-                // để tránh việc Admin hủy trong lúc VNPAY đang xác nhận.
+                // Dùng cùng thứ tự khóa như IPN (transaction -> order) để tránh việc Admin hủy
+                // trong lúc VNPAY đang xác nhận.
                 try (PreparedStatement lockTxn = c.prepareStatement(
                         "SELECT id FROM payment_transactions WHERE id_order=? ORDER BY id FOR UPDATE")) {
                     lockTxn.setLong(1, id);
@@ -196,8 +194,8 @@ public class OrderImpl implements OrderDao {
                     c.rollback();
                     return false;
                 }
-                // Đơn VNPAY chưa trả tiền không được xử lý/giao; đã thanh toán
-                // không thể hủy đơn bằng cách chỉ hoàn kho (chưa hoàn tiền).
+                // Đơn VNPAY chưa trả tiền không được xử lý/giao; đã thanh toán không thể hủy
+                // đơn bằng cách chỉ hoàn kho (chưa hoàn tiền).
                 if ("vnpay".equals(method) && !"paid".equals(payment)) {
                     c.rollback();
                     return false;

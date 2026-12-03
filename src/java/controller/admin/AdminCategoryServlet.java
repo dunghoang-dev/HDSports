@@ -92,7 +92,7 @@ public final class AdminCategoryServlet extends HttpServlet {
                 dao.saveCategory(x);
             } else
                 throw new IllegalArgumentException("Thao tác không hợp lệ");
-            // SỬA: làm mới menu trang khách sau khi cập nhật database.
+            // Làm mới menu trang khách sau khi cập nhật database.
             AppInit.refreshMenu(getServletContext());
             FlashUtil.put(req, "success",
                     dao.homeCount() != 4

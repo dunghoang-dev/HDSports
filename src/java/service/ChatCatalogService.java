@@ -15,7 +15,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import model.ProductVariant;
 
-/** C3: tra cứu read-only bằng DB, không suy diễn giá/tồn kho. */
+/** Tra cứu read-only bằng DB, không suy diễn giá/tồn kho. */
 public final class ChatCatalogService {
     private ChatCatalogService() {
     }
@@ -45,7 +45,7 @@ public final class ChatCatalogService {
                         && !contains(q, "don hang", "giao hang", "mua hang nhu the nao", "cach mua", "cach dat hang"));
     }
 
-    /** Structured response: only verified catalog fields are sent to the UI. */
+    /** Phản hồi có cấu trúc: chỉ các trường danh mục đã được xác thực mới được gửi đến giao diện người dùng (UI). */
     public record ProductCard(long id, String name, long price,
             String size, String color, Integer stock, String url, String imagePath) {
     }
@@ -102,7 +102,7 @@ public final class ChatCatalogService {
             }
             if ((size != null || color != null) && (!hasMatchingVariant || matchedStock == 0))
                 continue;
-            // Do not suggest a random size/color when user didn't request variants.
+            // Không gợi ý kích thước/màu sắc ngẫu nhiên khi người dùng không yêu cầu các biến thể.
             if (size == null && color == null) {
                 displaySize = null;
                 displayColor = null;
@@ -110,7 +110,7 @@ public final class ChatCatalogService {
             Integer stock = variants.isEmpty() ? null
                     : ((size == null && color == null) ? totalStock : matchedStock);
             String root = contextPath == null ? "" : contextPath;
-            // URL generated solely from the verified DB id (no user supplied URL).
+            // URL được tạo ra hoàn toàn từ ID cơ sở dữ liệu đã xác thực (không phải URL do người dùng cung cấp).
             cards.add(new ProductCard(p.id(), safe(p.name()), p.price(),
                     safeOptional(displaySize), safeOptional(displayColor), stock,
                     root + "/product?id=" + p.id(), safeImagePath(p.image())));
@@ -127,7 +127,6 @@ public final class ChatCatalogService {
                 List.copyOf(cards));
     }
 
-    /** Keep old C3 API compatible for any callers that still use it. */
     public static String answer(String raw, String contextPath) throws SQLException {
         Result result = search(raw, contextPath);
         if (result.products().isEmpty())
@@ -142,9 +141,8 @@ public final class ChatCatalogService {
     }
 
     /**
-     * Only serve local paths expected by HDSports. Never forward arbitrary external
-     * URLs,
-     * traversals or untrusted schemes to the browser.
+    * Chỉ phục vụ các đường dẫn cục bộ mà HDSports dự kiến. Tuyệt đối không chuyển hướng trình duyệt đến các URL bên ngoài tùy ý,
+     * các đường dẫn truy cập thư mục khác (traversal), hoặc các giao thức (scheme) không đáng tin cậy.
      */
     static String safeImagePath(String path) {
         if (path == null)

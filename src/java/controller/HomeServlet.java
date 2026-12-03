@@ -28,7 +28,6 @@ public class HomeServlet extends HttpServlet {
             req.setAttribute("banners", Database.getContentDao().banners());
             req.setAttribute("popular", Database.getContentDao().popularSearches());
             req.setAttribute("featuredBrands", Database.getContentDao().featuredBrands());
-            // SỬA: Nạp lại dữ liệu cảm nhận để trang chủ hiển thị carousel.
             req.setAttribute("testimonials", Database.getContentDao().testimonials());
             req.getRequestDispatcher("/WEB-INF/views/home.jsp").forward(req, res);
         } catch (SQLException ex) {

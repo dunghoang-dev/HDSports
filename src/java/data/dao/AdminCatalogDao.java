@@ -6,7 +6,7 @@ import model.Brand;
 import model.Category;
 import model.ProductType;
 
-/** CRUD danh mục cho quản trị; không thay thế DAO menu phía khách. */
+/** CRUD danh mục cho quản trị, không thay thế DAO menu phía khách. */
 public interface AdminCatalogDao {
     List<Category> categories() throws SQLException;
 

@@ -37,7 +37,7 @@ public class AdminFilter implements Filter {
             String query = req.getQueryString();
             if (query != null && query.matches("[a-zA-Z0-9_=&.%-]{1,300}"))
                 path += "?" + query;
-            // SỬA A6: tránh redirect POST có ý định thay đổi dữ liệu sang URL hành động.
+            // Tránh redirect POST có ý định thay đổi dữ liệu sang URL hành động.
             if (!"GET".equalsIgnoreCase(req.getMethod()) && !"HEAD".equalsIgnoreCase(req.getMethod()))
                 path = "/admin";
             res.sendRedirect(req.getContextPath() + "/login?returnUrl="
@@ -45,7 +45,7 @@ public class AdminFilter implements Filter {
             return;
         }
         try {
-            // SỬA A6: xác minh lại trạng thái và vai trò tại DB sau mỗi request.
+            // Xác minh lại trạng thái và vai trò tại DB sau mỗi request.
             User current = Database.getUserDao().findById(cached.getId());
             if (current == null || !current.isActive()) {
                 session.invalidate();

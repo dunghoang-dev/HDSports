@@ -9,7 +9,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** C3: chỉ đọc sản phẩm ACTIVE. Không truy cập tài khoản/đơn hàng. */
+/** Chỉ đọc sản phẩm ACTIVE. Không truy cập tài khoản/đơn hàng. */
 public final class ChatCatalogImpl implements ChatCatalogDao {
 
     /** Giới hạn số bản ghi nhằm tránh chat sử dụng quá nhiều tài nguyên. */

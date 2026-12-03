@@ -2,7 +2,7 @@ package test;
 
 import service.ChatService;
 
-public class ChatServiceC2Test {
+public class ChatServiceTest {
     private static int total = 0;
 
     private static void test(String q, String expect) {

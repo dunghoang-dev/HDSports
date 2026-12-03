@@ -86,59 +86,30 @@
                 <c:if test="${not empty testimonials}">
                     <section class="mb-3">
                         <h2 class="h4 fw-bold text-center mb-4">CẢM NHẬN KHÁCH HÀNG</h2>
-                            <div id="hdTestimonials" class="carousel slide" data-bs-ride="carousel">
-                                <div class="carousel-inner">
-                                    <c:forEach items="${testimonials}" var="t" varStatus="s">
-                                        <div class="carousel-item ${s.first?'active':''}">
-                                            <div class="hd-testimonial mx-auto"><img
-                                                    src="${pageContext.request.contextPath}/${fn:escapeXml(t.image)}"
-                                                    alt="Ảnh minh họa khách hàng" loading="lazy">
-                                                <blockquote>
-                                                    <c:out value="${t.content}" />
-                                                </blockquote><strong>
-                                                    <c:out value="${t.customerName}" />
-                                                </strong><span class="text-secondary small">
-                                                    <c:out value="${t.location}" />
-                                                </span>
-                                            </div>
+                        <div id="hdTestimonials" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-inner">
+                                <c:forEach items="${testimonials}" var="t" varStatus="s">
+                                    <div class="carousel-item ${s.first?'active':''}">
+                                        <div class="hd-testimonial mx-auto"><img
+                                                src="${pageContext.request.contextPath}/${fn:escapeXml(t.image)}"
+                                                alt="Ảnh minh họa khách hàng" loading="lazy">
+                                            <blockquote>
+                                                <c:out value="${t.content}" />
+                                            </blockquote><strong>
+                                                <c:out value="${t.customerName}" />
+                                            </strong><span class="text-secondary small">
+                                                <c:out value="${t.location}" />
+                                            </span>
                                         </div>
-                                    </c:forEach>
-                                </div><button class="carousel-control-prev hd-slider-arrow"
-                                    data-bs-target="#hdTestimonials" data-bs-slide="prev" aria-label="Trước"><i
-                                        class="bi bi-chevron-left"></i></button><button
-                                    class="carousel-control-next hd-slider-arrow" data-bs-target="#hdTestimonials"
-                                    data-bs-slide="next" aria-label="Sau"><i class="bi bi-chevron-right"></i></button>
-                            </div>
+                                    </div>
+                                </c:forEach>
+                            </div><button class="carousel-control-prev hd-slider-arrow" data-bs-target="#hdTestimonials"
+                                data-bs-slide="prev" aria-label="Trước"><i
+                                    class="bi bi-chevron-left"></i></button><button
+                                class="carousel-control-next hd-slider-arrow" data-bs-target="#hdTestimonials"
+                                data-bs-slide="next" aria-label="Sau"><i class="bi bi-chevron-right"></i></button>
+                        </div>
                     </section>
                 </c:if>
-<!--            <section class="mb-5" aria-label="Trải nghiệm mua sắm tại HDSports">
-                    <h2 class="h4 fw-bold text-center mb-4">MUA SẮM THỂ THAO DỄ DÀNG HƠN</h2>
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <div class="border rounded-4 h-100 p-4 text-center">
-                                <i class="bi bi-grid fs-2 text-success" aria-hidden="true"></i>
-                                <h3 class="h6 fw-bold mt-3">Khám phá theo bộ môn</h3>
-                                <p class="text-secondary small mb-0">Dễ dàng tìm trang phục, giày và phụ kiện theo môn
-                                    thể thao bạn yêu thích.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="border rounded-4 h-100 p-4 text-center">
-                                <i class="bi bi-sliders fs-2 text-success" aria-hidden="true"></i>
-                                <h3 class="h6 fw-bold mt-3">Lựa chọn phù hợp</h3>
-                                <p class="text-secondary small mb-0">Chọn kích thước, màu sắc và số lượng ngay trên
-                                    trang sản phẩm hoặc giỏ hàng.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="border rounded-4 h-100 p-4 text-center">
-                                <i class="bi bi-bag-check fs-2 text-success" aria-hidden="true"></i>
-                                <h3 class="h6 fw-bold mt-3">Theo dõi đơn hàng</h3>
-                                <p class="text-secondary small mb-0">Xem lại sản phẩm đã đặt và cập nhật trạng thái đơn
-                                    trong tài khoản HDSports.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>-->
             </main>
             <c:import url="/WEB-INF/inc/footer.jsp" />

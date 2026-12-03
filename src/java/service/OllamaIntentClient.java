@@ -11,9 +11,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * C4: Optional local-only Ollama intent classifier.
- * NEVER consumes a raw model-generated answer as store facts.
- * Endpoint is hardcoded loopback, with no user-controlled URLs.
+ * Bộ phân loại ý định (intent classifier) ​​tùy chọn, chạy cục bộ thông qua Ollama.
+ * Tuyệt đối không sử dụng câu trả lời thô do mô hình tạo ra để lưu trữ dưới dạng dữ liệu thực tế (facts).
+ * Điểm cuối (endpoint) được thiết lập cố định tại địa chỉ loopback; người dùng không thể tùy chỉnh các URL này.
  */
 public final class OllamaIntentClient {
     private static final Set<String> INTENTS = Set.of(
@@ -27,7 +27,9 @@ public final class OllamaIntentClient {
     private static volatile long suppressUntil = 0L;
     private OllamaIntentClient() {}
 
-    /** Opt-in; the Java/MySQL chatbot works normally when disabled. */
+    /** Tính năng này yêu cầu người dùng chọn tham gia (opt-in); 
+     * chatbot chạy trên nền tảng Java/MySQL vẫn hoạt động bình thường khi tính năng này bị tắt. 
+     * */
     public static boolean enabled() {
         String option = System.getProperty("hd.chat.ollama.enabled");
         if (option == null) option = System.getenv("HD_CHAT_OLLAMA_ENABLED");
@@ -41,7 +43,6 @@ public final class OllamaIntentClient {
                 ? val : "qwen2.5:1.5b";
     }
 
-    /** Returns null on any model/connection/format problem: caller uses C3. */
     public static String classify(String question) {
         if (!enabled() || question == null || question.isBlank()) return null;
         if (System.currentTimeMillis() < suppressUntil) return null;
@@ -81,7 +82,7 @@ public final class OllamaIntentClient {
         return null;
     }
 
-    /** Simple JSON string escaper for the two user-controlled strings. */
+    /** Công cụ thoát ký tự (escaper) đơn giản cho chuỗi JSON, áp dụng cho hai chuỗi do người dùng kiểm soát. */
     private static String json(String s) {
         StringBuilder b = new StringBuilder(s.length() + 8);
         for (int i = 0; i < s.length(); i++) {
@@ -98,7 +99,7 @@ public final class OllamaIntentClient {
         return b.toString();
     }
 
-    /** Parse just one JSON string property, including escaped quotes. */
+    /** Phân tích một thuộc tính chuỗi JSON duy nhất, bao gồm cả các dấu ngoặc kép đã được thoát ký tự. */
     static String jsonStringValue(String json, String key) {
         int pos = json.indexOf('"' + key + '"');
         if (pos < 0) return null;

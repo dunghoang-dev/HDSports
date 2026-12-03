@@ -68,7 +68,8 @@ public class CheckoutServlet extends HttpServlet {
                 // Không nhận thông tin thẻ tại HDSports.
                 shipping.setPaymentMethod(method);
                 // Xác minh cấu hình trước khi ghi DB và trừ tồn kho.
-                if ("vnpay".equals(method)) VnpayConfig.requireConfigured();
+                if ("vnpay".equals(method))
+                    VnpayConfig.requireConfigured();
                 String coupon = (String) session.getAttribute("hdCouponCode");
                 String code = checkout.create(user.getId(), cart, shipping, coupon);
                 if ("vnpay".equals(method)) {

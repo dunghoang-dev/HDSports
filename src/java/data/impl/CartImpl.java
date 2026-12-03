@@ -4,8 +4,8 @@ import data.dao.CartDao;
 import data.driver.DataSourceProvider;
 import java.sql.*;
 import java.util.*;
-import model.ProductVariant;
 import model.CartItem;
+import model.ProductVariant;
 
 /** Dữ liệu sản phẩm và tồn kho lấy từ DB, không tin dữ liệu gửi từ client. */
 public class CartImpl implements CartDao {

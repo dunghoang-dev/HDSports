@@ -3,7 +3,7 @@ package test;
 import service.ChatService;
 import service.OllamaIntentClient;
 
-public class ChatC4SmokeTest {
+public class ChatSmokeTest {
     private static void verify(boolean condition, String label) {
         if (!condition)
             throw new AssertionError(label);

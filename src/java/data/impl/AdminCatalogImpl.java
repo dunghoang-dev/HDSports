@@ -86,7 +86,7 @@ public final class AdminCatalogImpl implements AdminCatalogDao {
         try (Connection c = DataSourceProvider.getConnection()) {
             String slug;
             if (x.getId() > 0) {
-                // SỬA: giữ slug khi chỉ đổi tên, tránh phá liên kết ngoài.
+                // Giữ slug khi chỉ đổi tên, tránh phá liên kết ngoài.
                 try (PreparedStatement p = c.prepareStatement("SELECT slug FROM categories WHERE id=?")) {
                     p.setLong(1, x.getId());
                     try (ResultSet r = p.executeQuery()) {

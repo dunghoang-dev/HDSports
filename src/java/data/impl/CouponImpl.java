@@ -51,7 +51,7 @@ public class CouponImpl implements CouponDao {
                 "SELECT id,code,discount_percent,max_discount,min_order,expires_at,active FROM coupons WHERE 1=1");
         if (!query.isBlank())
             sql.append(" AND code LIKE ? ESCAPE '!'");
-        // SỬA A5: lọc theo trạng thái và thời điểm thực tế của database.
+        // Lọc theo trạng thái và thời điểm thực tế của database.
         switch (state) {
             case "active" -> sql.append(" AND active=1 AND expires_at > NOW()");
             case "expired" -> sql.append(" AND active=1 AND expires_at <= NOW()");

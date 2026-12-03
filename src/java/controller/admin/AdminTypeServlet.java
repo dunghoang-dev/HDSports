@@ -86,7 +86,7 @@ public final class AdminTypeServlet extends HttpServlet {
                 dao.saveType(x);
             } else
                 throw new IllegalArgumentException("Thao tác không hợp lệ");
-            // SỬA: làm mới menu trang khách sau khi cập nhật database.
+            // Làm mới menu trang khách sau khi cập nhật database.
             AppInit.refreshMenu(getServletContext());
             FlashUtil.put(req, "success", "Đã cập nhật loại sản phẩm thành công");
 
@@ -101,7 +101,7 @@ public final class AdminTypeServlet extends HttpServlet {
                                     ? "Không thể xóa/sửa vì dữ liệu đang được sử dụng"
                                     : "Có lỗi xảy ra, vui lòng thử lại");
         }
-        // SỬA: Giữ bộ lọc và trang hiện tại sau khi thao tác POST.
+        // Giữ bộ lọc và trang hiện tại sau khi thao tác POST.
         String q = Validator.trim(req.getParameter("filterQuery"));
         if (q.length() > 80)
             q = q.substring(0, 80);

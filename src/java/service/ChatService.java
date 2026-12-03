@@ -6,9 +6,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * C2: Bo nhan dien y dinh mien phi, khong su dung API/AI ngoai.
- * KHONG doc/ghi DB va KHONG tra gia, ton kho hay du lieu khach hang.
- * Thu tu uu tien: bao mat -> ngoai pham vi -> thao tac khach hang -> FAQ.
+ * Bộ nhận diện ý định miễn phí, không sử dụng API/AI bên ngoài.
+ * KHÔNG đọc/ghi DB va KHÔNG tra giá, tồn kho hay dữ liệu khách hàng.
+ * Thứ tự ưu tiên: bảo mật -> ngoài phạm vi -> thao tác khách hàng -> FAQ.
  */
 public final class ChatService {
     private ChatService() {
@@ -27,7 +27,7 @@ public final class ChatService {
         }
         String q = normalize(input);
 
-        // Quyen rieng tu va an toan khong phu thuoc vao ket qua nhan dien y dinh.
+        // Quyền riêng tư và bảo mật không phụ thuộc vào kết quả nhận diện ý định.
         if (hasSensitiveData(q, input)) {
             return "Vì lý do bảo mật, bạn không nên gửi mật khẩu, mã OTP, mã PIN, mã CVV "
                     + "hoặc số thẻ qua khung chat. Hãy dùng trang đăng nhập hoặc "
@@ -48,7 +48,7 @@ public final class ChatService {
                     + "đặt hàng, thanh toán và theo dõi đơn hàng.";
         }
 
-        // Yeu cau du lieu dong tu DB: khong dua ra con so hoac san pham gia dinh.
+        // Yêu cầu du liệu động từ DB: không đưa ra con số hoặc sản phẩm giả định.
         boolean asksDynamic = has(q,
                 "bao nhieu tien", "gia bao nhieu", "gia cua", "gia ban", "muc gia", "duoi", "tren",
                 "khoang gia", "ngan sach", "con hang", "ton kho", "het hang", "so luong con",
@@ -108,8 +108,7 @@ public final class ChatService {
     }
 
     /**
-     * C3: Chỉ truy vấn dữ liệu sản phẩm sau khi kiểm tra an toàn.
-     * Các câu hỏi khác dùng lại đúng bộ quy tắc C2.
+     * Chỉ truy vấn dữ liệu sản phẩm sau khi kiểm tra an toàn.
      */
     public static String replyWithCatalog(String input, String contextPath) throws java.sql.SQLException {
         if (input == null || input.isBlank())
@@ -128,7 +127,10 @@ public final class ChatService {
         return reply(input);
     }
 
-    /** Returns structured product data only for approved shopping questions. */
+    /**
+     * Chỉ trả về dữ liệu sản phẩm có cấu trúc cho các câu hỏi mua sắm đã được phê
+     * duyệt.
+     */
     public static ChatCatalogService.Result catalogResultIfEligible(
             String input, String contextPath) throws java.sql.SQLException {
         if (input == null || input.isBlank())
@@ -147,9 +149,11 @@ public final class ChatService {
     }
 
     /**
-     * C4: mandatory server-side guard, run before ANY request to Ollama.
-     * Never send passwords/cards/private-data requests or clear off-topic
-     * questions to the local model. Null means the question may proceed.
+     * Cơ chế bảo vệ bắt buộc phía máy chủ, được thực thi trước BẤT KỲ yêu cầu nào
+     * gửi tới Ollama.
+     * Tuyệt đối không chuyển các yêu cầu chứa mật khẩu/thông tin thẻ/dữ liệu cá
+     * nhân hoặc các câu hỏi hoàn toàn lạc đề tới mô hình cục bộ.
+     * Giá trị "null" đồng nghĩa với việc câu hỏi đó được phép tiếp tục xử lý.
      */
     public static String mandatoryReplyIfAny(String input) {
         if (input == null || input.isBlank())
@@ -168,8 +172,10 @@ public final class ChatService {
     }
 
     /**
-     * C4: Ollama supplies ONLY an intent label; Java owns every answer.
-     * Even a compromised model cannot invent product prices or stock here.
+     * Ollama CHỈ cung cấp nhãn ý định (intent label); Java chịu trách nhiệm về mọi
+     * câu trả lời.
+     * Ngay cả khi mô hình bị xâm nhập, nó cũng không thể tự bịa ra giá sản phẩm hay
+     * thông tin tồn kho.
      */
     public static String replyForAiIntent(String intent, String input) {
         if (intent == null)
@@ -201,8 +207,7 @@ public final class ChatService {
     }
 
     private static boolean isOutsideScope(String q) {
-        // Chi tu choi khi cau hoi ro rang khong thuoc mua sam HDSports.
-        // Khong bat 'mua' rieng le vi co the la mua hang hoac troi mua.
+        // Chỉ từ chối khi câu hỏi rõ ràng không thuộc mua sắm HDSports.
         return has(q,
                 "thoi tiet", "du bao thoi tiet", "nhiet do ngoai troi", "troi mua", "troi nang",
                 "hom nay co mua", "hom nay co nang", "tin tuc", "chinh tri", "bau cu",
@@ -224,7 +229,6 @@ public final class ChatService {
                 .replaceAll("\\s+", " ").trim();
     }
 
-    /** Khop tron tu/cum tu, tranh nhan 'ao' trong 'nao'. */
     private static boolean has(String haystack, String... phrases) {
         for (String phrase : phrases) {
             int start = 0;

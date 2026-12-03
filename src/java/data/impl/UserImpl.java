@@ -2,11 +2,11 @@ package data.impl;
 
 import data.dao.UserDao;
 import data.driver.DataSourceProvider;
-import model.User;
-import java.sql.*;
-import java.util.List;
-import java.util.ArrayList;
 import data.utils.AdminUtil;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import model.User;
 
 public class UserImpl implements UserDao {
     private User map(ResultSet r) throws SQLException {
@@ -142,7 +142,7 @@ public class UserImpl implements UserDao {
 
     @Override
     public boolean setActiveAdmin(long targetUserId, long actorUserId, boolean active) throws SQLException {
-        // SỬA A5: thực hiện kiểm tra quyền và cập nhật trong cùng câu SQL.
+        // Thực hiện kiểm tra quyền và cập nhật .
         String sql = "UPDATE users SET active=? WHERE id=? AND id<>? AND role='user' AND active<>?";
         try (Connection c = DataSourceProvider.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setBoolean(1, active);

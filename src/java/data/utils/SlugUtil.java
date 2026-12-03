@@ -5,10 +5,11 @@ import java.util.Locale;
 
 /** Sinh slug; xử lý va chạm -2/-3 ở DAO tại giai đoạn A4. */
 public final class SlugUtil {
-    private SlugUtil() {}
+    private SlugUtil() {
+    }
 
     public static String fromVietnamese(String input) {
-        String raw = Validator.trim(input).replace('đ','d').replace('Đ','D');
+        String raw = Validator.trim(input).replace('đ', 'd').replace('Đ', 'D');
         String normalized = Normalizer.normalize(raw, Normalizer.Form.NFD)
                 .replaceAll("\\p{M}+", "");
         String slug = normalized.toLowerCase(Locale.ROOT)

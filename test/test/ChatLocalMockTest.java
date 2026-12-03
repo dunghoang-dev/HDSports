@@ -2,7 +2,7 @@ package test;
 
 import service.OllamaIntentClient;
 
-public class ChatC4LocalMockTest {
+public class ChatLocalMockTest {
   public static void main(String[] args) {
     System.setProperty("hd.chat.ollama.enabled", "true");
     String i = OllamaIntentClient.classify("Tôi muốn trả tiền qua VNPAY");

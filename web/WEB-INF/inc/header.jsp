@@ -18,11 +18,10 @@
             <link href="${pageContext.request.contextPath}/assets/css/hdsports.css" rel="stylesheet">
             <link href="${pageContext.request.contextPath}/assets/css/hdsports-variant-picker.css" rel="stylesheet">
             <link href="${pageContext.request.contextPath}/assets/css/hdsports-vnpay.css" rel="stylesheet">
-            <%-- Anh trang khach: nap CUOI để ghi đè object-fit:cover ở hdsports.css --%>
             <link href="${pageContext.request.contextPath}/assets/css/hdsports-customer-images.css?v=8"
                 rel="stylesheet">
             <link href="${pageContext.request.contextPath}/assets/css/hdsports-chatbot.css?v=1" rel="stylesheet">
-            <link href="${pageContext.request.contextPath}/assets/css/hdsports-chatbot-cards.css?v=1"rel="stylesheet">
+            <link href="${pageContext.request.contextPath}/assets/css/hdsports-chatbot-cards.css?v=1" rel="stylesheet">
             <link href="${pageContext.request.contextPath}/assets/css/hdsports-chatbot-orders.css?v=1" rel="stylesheet">
         </head>
 

@@ -9,7 +9,7 @@ public class AdminStatsImpl implements AdminStatsDao {
     @Override
     public Map<String, Long> summary() throws SQLException {
         Map<String, Long> s = new HashMap<>();
-        // SỬA: doanh thu theo created_at vì DB chưa có completed_at.
+        // Doanh thu theo created_at vì DB chưa có completed_at.
         String sql = "SELECT "
                 + "(SELECT COUNT(*) FROM orders WHERE status='pending') AS pending_orders, "
                 + "(SELECT COUNT(*) FROM orders WHERE status='shipping') AS shipping_orders, "
@@ -58,7 +58,6 @@ public class AdminStatsImpl implements AdminStatsDao {
 
     @Override
     public List<Map<String, Object>> lowStock() throws SQLException {
-        // Một câu SQL cho cả bảng, không tạo N+1 query.
         return query("SELECT p.id AS product_id, p.name AS product_name, v.size, v.color, v.stock "
                 + "FROM product_variants v JOIN products p ON p.id=v.id_product "
                 + "WHERE p.active=1 AND v.stock<=3 ORDER BY v.stock ASC,p.id ASC,v.id ASC LIMIT 8");

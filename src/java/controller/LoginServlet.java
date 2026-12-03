@@ -34,7 +34,7 @@ public class LoginServlet extends HttpServlet {
         String back = UrlUtil.safeReturnUrl(req.getParameter("returnUrl"));
         try {
             User user = identifier.isBlank() ? null : Database.getUserDao().findByLogin(identifier);
-            // SỬA A5: kiểm tra mật khẩu trước, tránh lộ tài khoản đã bị khóa.
+            // Kiểm tra mật khẩu trước, tránh lộ tài khoản đã bị khóa.
             if (user == null || !PasswordUtil.verify(password, user.getPassword())) {
                 FlashUtil.put(req, "danger", "Thông tin đăng nhập chưa đúng");
                 res.sendRedirect(req.getContextPath() + "/login?returnUrl="
