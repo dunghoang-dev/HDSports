@@ -1,11 +1,21 @@
 package data.impl;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 import data.dao.ProductDao;
 import data.driver.DataSourceProvider;
 import data.utils.SqlUtil;
-import java.sql.*;
-import java.util.*;
-import model.*;
+import model.CatalogFilter;
+import model.FilterColor;
+import model.Product;
+import model.ProductVariant;
 
 /** Toàn bộ giá trị người dùng đều bind bằng PreparedStatement. */
 public class ProductImpl implements ProductDao {
@@ -64,7 +74,8 @@ public class ProductImpl implements ProductDao {
             args.add(f.getGender());
         }
         if (!f.getQuery().isBlank()) {
-            s.append(" AND (p.name LIKE ? ESCAPE '!' OR b.name LIKE ? ESCAPE '!')");
+            s.append(" AND (p.name COLLATE utf8mb4_general_ci LIKE ? ESCAPE '!' "
+                    + "OR b.name COLLATE utf8mb4_general_ci LIKE ? ESCAPE '!')");
             String pattern = "%" + SqlUtil.escapedLike(f.getQuery()) + "%";
             args.add(pattern);
             args.add(pattern);
