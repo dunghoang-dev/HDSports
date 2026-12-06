@@ -1,0 +1,37 @@
+
+# Git history
+.git
+
+# NetBeans generated files
+build
+dist
+nbproject
+
+# Maven generated files
+target
+
+# Uploaded media
+uploads
+
+# Original private database
+hdsports.sql
+
+# Database demo is not needed to build the WAR
+hdsports_public_demo.sql
+
+# Local archives
+*.zip
+*.rar
+*.7z
+
+# Environment variables
+.env
+.env.render.local
+.env.*
+
+# Private local Tomcat configuration
+web/META-INF/context.xml
+
+# IDE settings
+.vscode
+.idea

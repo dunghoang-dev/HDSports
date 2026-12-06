@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+
+    <Resource
+        name="jdbc/hdsports"
+        auth="Container"
+        type="javax.sql.DataSource"
+        factory="org.apache.tomcat.dbcp.dbcp2.BasicDataSourceFactory"
+
+        driverClassName="com.mysql.cj.jdbc.Driver"
+
+        url="jdbc:mysql://gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/hdsports_tidb_test?sslMode=VERIFY_IDENTITY"
+
+        username="${TIDB_USER}"
+        password="${TIDB_PASSWORD}"
+
+        initialSize="0"
+        maxTotal="10"
+        maxIdle="5"
+        minIdle="0"
+        maxWaitMillis="10000"
+
+        testOnBorrow="true"
+        validationQuery="SELECT 1"
+        validationQueryTimeout="5"
+    />
+
+</Context>
