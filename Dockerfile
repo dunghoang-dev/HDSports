@@ -29,9 +29,12 @@ FROM tomcat:10.1-jdk21-temurin
 # Configure Tomcat port and environment variables
 RUN sed -i 's/port="8080" protocol="HTTP\/1.1"/port="10000" protocol="HTTP\/1.1"/' \
        /usr/local/tomcat/conf/server.xml \
+    && sed -i 's/<Server port="8005"/<Server port="-1"/' \
+       /usr/local/tomcat/conf/server.xml \
     && mkdir -p /usr/local/tomcat/conf/Catalina/localhost \
     && printf '\norg.apache.tomcat.util.digester.PROPERTY_SOURCE=org.apache.tomcat.util.digester.EnvironmentPropertySource\n' \
        >> /usr/local/tomcat/conf/catalina.properties
+
 
 # Install JDBC driver in Tomcat
 COPY --from=build \
