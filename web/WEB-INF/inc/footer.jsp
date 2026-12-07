@@ -60,11 +60,12 @@
   </footer>
   <%-- Trợ lý ảo HDSports trên mọi trang khách --%>
     <jsp:include page="/WEB-INF/inc/chatbot.jsp" />
-    <script src="${pageContext.request.contextPath}/assets/js/hdsports-chatbot.js?v=2" accesskey="  " defer></script>
+    <script src="${pageContext.request.contextPath}/assets/js/hdsports-chatbot.js?v=3" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="${pageContext.request.contextPath}/assets/js/hdsports.js" defer></script>
     <script src="${pageContext.request.contextPath}/assets/js/hdsports-addresses.js"></script>
     <script src="${pageContext.request.contextPath}/assets/js/hdsports-cart.js"></script>
+    <script src="${pageContext.request.contextPath}/assets/js/hdsports-mobile-mini-cart.js?v=1" defer></script>
     </body>
 
     </html>
