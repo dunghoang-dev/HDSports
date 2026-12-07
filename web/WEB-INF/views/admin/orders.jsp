@@ -92,6 +92,9 @@
                                                     <c:out value="${o.paymentMethod}" />
                                                 </c:otherwise>
                                             </c:choose>
+                                            <c:if test="${o.paymentStatus eq 'refund_required'}">
+                                                <div><span class="badge bg-danger">CẦN ĐỐI SOÁT / HOÀN TIỀN</span></div>
+                                            </c:if>
                                         </td>
                                         <td><span class="badge ${applicationScope.orderStatusClasses[o.status]}">
                                                 <c:out value="${applicationScope.orderStatusLabels[o.status]}" />
