@@ -48,7 +48,8 @@
                                         <c:when test="${order.paymentStatus eq 'failed'}">Thanh toán chưa thành công
                                         </c:when>
                                         <c:when test="${order.paymentStatus eq 'expired'}">Đã hết hạn</c:when>
-                                        <c:when test="${order.paymentStatus eq 'refunded'}">Đã hoàn tiền</c:when>
+                                        <c:when test="${order.paymentStatus eq 'refund_required'}">Cần đối soát và hoàn tiền (thanh toán muộn)</c:when>
+                                                <c:when test="${order.paymentStatus eq 'refunded'}">Đã hoàn tiền</c:when>
                                         <c:otherwise>
                                             <c:out value="${order.paymentStatus}" />
                                         </c:otherwise>

@@ -9,7 +9,7 @@
 
         driverClassName="com.mysql.cj.jdbc.Driver"
 
-        url="jdbc:mysql://gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/hdsports_tidb_test?sslMode=VERIFY_IDENTITY"
+        url="jdbc:mysql://gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/hdsports?sslMode=VERIFY_IDENTITY"
 
         username="${TIDB_USER}"
         password="${TIDB_PASSWORD}"

@@ -3,9 +3,11 @@ package payment;
 import data.driver.DataSourceProvider;
 import java.sql.*;
 import java.util.*;
+import java.util.logging.Logger;
 
 /** Bảng payment_transactions lưu pending, không tin dữ liệu từ client. */
 public final class PaymentRepository {
+    private static final Logger LOG = Logger.getLogger(PaymentRepository.class.getName());
     private PaymentRepository() {
     }
 
@@ -106,10 +108,6 @@ public final class PaymentRepository {
                         state = r.getString(4);
                     }
                 }
-                if (!"pending".equals(state)) {
-                    c.rollback();
-                    return new Result("02", "Order already confirmed");
-                }
                 if (expected > Long.MAX_VALUE / 100 || amount != expected * 100) {
                     c.rollback();
                     return new Result("04", "Invalid amount");
@@ -130,18 +128,53 @@ public final class PaymentRepository {
                         fulfillmentStatus = r.getString(4);
                     }
                 }
-                if (!"pending".equals(orderStatus) || !"vnpay".equals(method) || !"pending".equals(fulfillmentStatus)) {
+                if (!"vnpay".equals(method)) {
                     c.rollback();
                     return new Result("02", "Order already processed");
                 }
-                // Nếu cổng thanh toán đã thực hiện trừ tiền, thì giao dịch thanh toán quá hạn
-                // sẽ cần được xem xét lại..
-                if (expiry == null || expiry.before(new Timestamp(System.currentTimeMillis()))) {
-                    c.rollback();
-                    return new Result("02", "Reservation expired - review transaction");
-                }
                 boolean success = "00".equals(params.get("vnp_ResponseCode"))
                         && "00".equals(params.get("vnp_TransactionStatus"));
+
+                // A signed late SUCCESS after stock was released MUST NOT be discarded.
+                // Reconciliation is recorded atomically, but order remains cancelled:
+                // NEVER auto-ship or deduct stock again; manual QueryDR/refund is required.
+                if (!"pending".equals(state)) {
+                    if (success && ("expired".equals(state) || "failed".equals(state))
+                            && state.equals(orderStatus) && "cancelled".equals(fulfillmentStatus)) {
+                        try (PreparedStatement p = c.prepareStatement(
+                                "UPDATE payment_transactions SET status='refund_required',"
+                                + "vnp_transaction_no=?,vnp_response_code=?,processed_at=NOW() WHERE id=?")) {
+                            p.setString(1, params.get("vnp_TransactionNo"));
+                            p.setString(2, params.get("vnp_ResponseCode"));
+                            p.setLong(3, paymentId);
+                            p.executeUpdate();
+                        }
+                        try (PreparedStatement p = c.prepareStatement(
+                                "UPDATE orders SET payment_status='refund_required' WHERE id=?")) {
+                            p.setLong(1, orderId);
+                            p.executeUpdate();
+                        }
+                        recordStatus(c, orderId, "cancelled", "cancelled",
+                                "VNPAY xác nhận thu tiền sau khi đơn đã hủy/hoàn kho; cần đối soát và hoàn tiền thủ công");
+                        c.commit();
+                        LOG.warning("VNPAY LATE PAID: manual QueryDR/refund required for orderId=" + orderId);
+                        return new Result("00", "Confirmed; manual refund required");
+                    }
+                    c.rollback();
+                    return new Result("02", "Order already confirmed");
+                }
+                if (!"pending".equals(orderStatus) || !"pending".equals(fulfillmentStatus)
+                        || expiry == null) {
+                    c.rollback();
+                    // Inconsistent DB state: ask gateway to retry, do not acknowledge lost money.
+                    return new Result("99", "Order state requires reconciliation");
+                }
+                // Reservation is still held while transaction & order remain pending.
+                // A valid successful IPN may arrive after the deadline but BEFORE the expiry
+                // job releases stock. Accept it now and let the row locks prevent a race.
+                if (success && expiry.before(new Timestamp(System.currentTimeMillis()))) {
+                    LOG.warning("VNPAY paid after reservation deadline but stock still held: orderId=" + orderId);
+                }
                 if (!success)
                     releaseStock(c, orderId);
                 try (PreparedStatement p = c.prepareStatement(

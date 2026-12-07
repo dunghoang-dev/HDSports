@@ -54,6 +54,13 @@
             <scope>provided</scope>
         </dependency>
 
+        <!-- Cloudinary image storage, server-side authenticated upload -->
+        <dependency>
+            <groupId>com.cloudinary</groupId>
+            <artifactId>cloudinary-http5</artifactId>
+            <version>2.6.0</version>
+        </dependency>
+
     </dependencies>
 
     <build>

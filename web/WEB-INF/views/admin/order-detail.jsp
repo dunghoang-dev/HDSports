@@ -23,6 +23,13 @@
                             <c:out value="${flashMessage}" />
                         </div>
                     </c:if>
+                    <c:if test="${order.paymentStatus eq 'refund_required'}">
+                        <div class="alert alert-danger" role="alert">
+                            <strong>CẢNH BÁO THANH TOÁN MUỘN:</strong> VNPAY đã xác nhận giao dịch sau khi đơn bị hủy và hoàn kho.
+                            Không giao hàng, không trừ kho thêm. Admin cần kiểm tra QueryDR và thực hiện hoàn tiền/đối soát
+                            theo quy trình VNPAY, sau đó ghi nhận kết quả xử lý.
+                        </div>
+                    </c:if>
                     <div class="row g-4">
                         <div class="col-lg-7">
                             <section class="card mb-3">
@@ -57,6 +64,7 @@
                                                 <c:when test="${order.paymentStatus eq 'failed'}">Thanh toán chưa thành
                                                     công</c:when>
                                                 <c:when test="${order.paymentStatus eq 'expired'}">Đã hết hạn</c:when>
+                                                <c:when test="${order.paymentStatus eq 'refund_required'}">Cần đối soát và hoàn tiền (thanh toán muộn)</c:when>
                                                 <c:when test="${order.paymentStatus eq 'refunded'}">Đã hoàn tiền
                                                 </c:when>
                                                 <c:otherwise>

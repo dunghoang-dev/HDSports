@@ -13,6 +13,10 @@
           <c:when test="${paymentStatus eq 'paid'}">
             <div class="alert alert-success">Thanh toán đã được xác nhận. Cảm ơn bạn đã mua sắm tại HDSports!</div>
           </c:when>
+          <c:when test="${paymentStatus eq 'refund_required'}">
+            <div class="alert alert-warning">VNPAY đã xác nhận thanh toán nhưng đơn đã hết hạn/hủy.
+              HDSports đang đối soát và xử lý hoàn tiền; đơn sẽ không tự động được giao. Vui lòng liên hệ hỗ trợ kèm mã đơn.</div>
+          </c:when>
           <c:when test="${paymentStatus eq 'failed' or paymentStatus eq 'expired'}">
             <div class="alert alert-warning">Thanh toán chưa thành công hoặc đã hết thời gian thực hiện. Đơn hàng chưa
               được ghi nhận đã thanh toán.</div>
