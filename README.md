@@ -2,224 +2,161 @@
 
 **Hệ thống bán hàng dụng cụ và thời trang thể thao — Java Web**
 
-**Java 21 · Servlet/JSP · Tomcat 10.1 · JDBC · MySQL/MariaDB · Bootstrap · Ollama (tùy chọn)**
+**Java 21 · Servlet/JSP · Tomcat 10.1 · JDBC/JNDI · MySQL/TiDB · Bootstrap · Docker**
 
-*Dự án học tập — minh họa quy trình mua sắm và quản trị cửa hàng thể thao.*
+*Dự án học tập xây dựng theo kiến trúc MVC, hỗ trợ mua sắm trực tuyến và quản trị cửa hàng thể thao.*
+
+🌐 **Website demo:** [HDSports trên Render](https://hdsports-web.onrender.com/HDSports/home)
 
 ## 📌 Giới thiệu
 
-**HDSports** là ứng dụng thương mại điện tử bán sản phẩm thể thao, xây dựng theo kiến trúc **MVC**, với các lớp `controller`, `service`, `data.dao`, `data.impl` và `model`. Website có giao diện dành cho khách mua hàng, khu vực quản trị và **Trợ lý ảo HDSports** hỗ trợ mua sắm.
+**HDSports** là ứng dụng thương mại điện tử dành cho sản phẩm thể thao, tổ chức mã nguồn theo các lớp `controller`, `service`, `data.dao`, `data.impl` và `model`. Hệ thống gồm giao diện khách hàng, khu vực quản trị và **Trợ lý ảo HDSports**.
 
-Dự án chạy bằng **Apache Tomcat**, sử dụng **MySQL/MariaDB** qua JDBC/JNDI. **GitHub chỉ lưu trữ mã nguồn; GitHub Pages không chạy được Servlet/JSP hoặc database**.
-
-> [!NOTE]
-> **Lưu ý về thanh toán:** VNPAY đang tích hợp ở **môi trường Sandbox** dành cho thử nghiệm. Không thực hiện giao dịch thu tiền thật. Chức năng IPN cần endpoint HTTPS công khai có thể truy cập từ máy chủ VNPAY; `localhost` không nhận được IPN trực tiếp.
+Dự án hỗ trợ phát triển trên **NetBeans + Tomcat + MySQL/MariaDB (XAMPP)** và triển khai bản demo bằng **Maven + Docker + Render**, kết nối **TiDB Cloud**. Ảnh do quản trị viên tải lên ở môi trường cloud được lưu bằng **Cloudinary**. Thanh toán trực tuyến sử dụng **VNPAY Sandbox**, không phải thanh toán production.
 
 ## ✨ Tính năng
 
 ### Khách hàng
 
-- Xem trang chủ, banner, bộ môn thể thao, danh mục, thương hiệu và sản phẩm.
-- Tìm kiếm, lọc và xem thông tin chi tiết sản phẩm; lựa chọn màu sắc, kích thước và số lượng theo biến thể.
-- Quản lý giỏ hàng, áp dụng mã giảm giá, hoàn tất đặt hàng.
-- Thanh toán khi nhận hàng (**COD**) hoặc chuyển sang cổng **VNPAY Sandbox**.
-- Đăng ký, đăng nhập, cập nhật hồ sơ, xem lịch sử và trạng thái đơn hàng.
-- Sử dụng **Trợ lý ảo HDSports** để hỏi về sản phẩm và mua sắm; xem gợi ý sản phẩm với ảnh, giá và thông tin biến thể, tra cứu đơn hàng của tài khoản đăng nhập.
+- Xem sản phẩm theo bộ môn, danh mục, loại sản phẩm và thương hiệu; tìm kiếm, lọc và xem chi tiết.
+- Chọn biến thể kích thước/màu sắc, quản lý số lượng và giỏ hàng; sử dụng mã giảm giá.
+- Đặt hàng **COD** hoặc thanh toán qua **VNPAY Sandbox**.
+- Đăng ký, đăng nhập, cập nhật hồ sơ, theo dõi lịch sử và trạng thái đơn hàng.
+- Tra cứu thông tin mua sắm qua **Trợ lý ảo HDSports**.
 
 ### Quản trị viên
 
-- Dashboard tổng quan; quản lý đơn hàng và trạng thái đơn.
-- Quản lý sản phẩm, biến thể (màu/size/tồn kho), ảnh sản phẩm.
-- Quản lý bộ môn/danh mục, loại sản phẩm, thương hiệu và hình ảnh liên quan.
-- Quản lý mã giảm giá và tài khoản người dùng.
+- Dashboard và quản lý đơn hàng, lịch sử chuyển trạng thái.
+- Quản lý bộ môn, loại sản phẩm, thương hiệu, sản phẩm, biến thể, giá và tồn kho.
+- Upload ảnh sản phẩm và ảnh danh mục/thương hiệu.
+- Quản lý mã giảm giá và tài khoản người dùng; khóa/mở khóa tài khoản.
 
-### Chatbot miễn phí
+### Trợ lý ảo HDSports
 
-- **Chế độ mặc định:** Java + MySQL và bộ nhận diện ý định theo quy tắc.
-- **Chế độ tùy chọn:** [Ollama](https://ollama.com/) chạy cục bộ để hỗ trợ nhận diện ý định tiếng Việt; khi không kết nối được sẽ quay về chế độ Java/MySQL.
-- Chỉ sử dụng giá/tồn kho lấy từ hệ thống; không tự tạo số liệu khi không có dữ liệu.
-- Chỉ tra cứu đơn hàng của tài khoản hiện tại; không yêu cầu mật khẩu, OTP hoặc thông tin thẻ; từ chối câu hỏi ngoài phạm vi HDSports.
-- Chatbot tự giới thiệu là **“Trợ lý ảo HDSports”**, một hệ thống tự động, không phải nhân viên thật.
+- Mặc định hoạt động bằng Java và dữ liệu từ database; **Ollama** là tùy chọn chạy cục bộ.
+- Tư vấn sản phẩm, giá và tồn kho dựa trên dữ liệu hệ thống, không tự bịa số liệu.
+- Giới hạn trong phạm vi cửa hàng, không yêu cầu mật khẩu/OTP/thông tin thẻ và không cung cấp dữ liệu khách hàng khác.
+- Tự giới thiệu là **“Trợ lý ảo HDSports”**, không phải nhân viên thật.
 
 ## 🧰 Công nghệ sử dụng
 
 | Thành phần | Công nghệ |
 | :--- | :--- |
-| Ngôn ngữ | Java 21 |
-| Backend | Jakarta Servlet/JSP, JSTL; Jakarta EE Web 10 |
-| Máy chủ | Apache Tomcat 10.1.x |
-| Cơ sở dữ liệu | MySQL / MariaDB, JDBC, JNDI DataSource `jdbc/hdsports` |
-| Frontend | HTML, CSS, JavaScript, Bootstrap 5.3.3, Bootstrap Icons 1.11.3 |
-| IDE / build | Apache NetBeans, Apache Ant (NetBeans Web Project) |
-| Xác thực mật khẩu | jBCrypt 0.4 |
-| JDBC driver | MySQL Connector/J 8.4.0 |
-| Thanh toán | VNPAY Sandbox |
-| Chatbot tùy chọn | Ollama local (`qwen2.5:1.5b` theo cấu hình mẫu) |
-
-**Thư viện Java được project tham chiếu từ ổ đĩa trên máy phát triển**, không được đóng gói thành thư mục thư viện nguồn trong bản ZIP. Người tải về cần tự cài JAR hợp lệ và cập nhật **Project Properties → Libraries** trong NetBeans.
+| Ngôn ngữ và backend | Java 21, Jakarta Servlet/JSP, JSTL |
+| Web server | Apache Tomcat 10.1.x |
+| Cơ sở dữ liệu | MySQL/MariaDB (local), TiDB Cloud (demo), JDBC/JNDI `jdbc/hdsports` |
+| Frontend | HTML, CSS, JavaScript, Bootstrap 5.3.3, Bootstrap Icons |
+| Phát triển local | Apache NetBeans, Apache Ant, XAMPP |
+| Build và triển khai cloud | Maven, Docker, Render |
+| Lưu trữ ảnh cloud | Cloudinary; ảnh tĩnh/demo đóng gói cùng ứng dụng |
+| Xác thực | jBCrypt, Session, Filter và CSRF token |
+| Thanh toán | COD, VNPAY Sandbox (Return URL/IPN) |
+| Chatbot tùy chọn | Ollama local (`qwen2.5:1.5b`) |
 
 ## 🗂️ Cấu trúc dự án
 
 ```text
 HDSports/
 ├── src/java/
-│   ├── controller/           # Servlet khách hàng, checkout, VNPAY, chatbot
-│   │   └── admin/            # Servlet quản trị
-│   ├── data/
-│   │   ├── dao/              # Interface truy xuất dữ liệu
-│   │   ├── impl/             # JDBC implementation
-│   │   ├── driver/           # JNDI DataSource
-│   │   └── utils/
-│   ├── filter/               # Auth, Admin, CSRF, Encoding
-│   ├── listener/             # Khởi tạo dữ liệu dùng chung
+│   ├── controller/          # Servlet khách hàng, Admin, Checkout, VNPAY
+│   ├── data/                # DAO, JDBC implementation, kết nối dữ liệu
+│   ├── filter/              # Xác thực, phân quyền, CSRF
+│   ├── listener/
 │   ├── model/
-│   ├── payment/              # VNPAY, quản lý giao dịch
-│   └── service/              # Chatbot và xử lý nghiệp vụ
+│   ├── payment/             # VNPAY và xử lý giao dịch
+│   └── service/             # Chatbot, nghiệp vụ và xử lý ảnh
 ├── web/
-│   ├── assets/               # CSS, JS, SVG, ảnh giao diện và sản phẩm mẫu
-│   ├── META-INF/             # Cấu hình JNDI local (không commit secret)
-│   └── WEB-INF/
-│       ├── inc/              # Component JSP, navbar, footer, chatbot
-│       ├── views/            # JSP khách hàng và quản trị
-│       └── web.xml
-├── test/test/                # Các bài kiểm thử chatbot
-├── uploads/                  # Ảnh Admin tải lên tại runtime (không commit)
-├── nbproject/                # Cấu hình dự án NetBeans
-└── build.xml
+│   ├── assets/              # CSS, JS, hình ảnh tĩnh
+│   ├── WEB-INF/             # JSP, web.xml
+│   └── META-INF/            # Mẫu cấu hình local
+├── cloud/
+│   ├── HDSports.xml         # JNDI cho triển khai cloud
+│   └── demo-products/       # Ảnh demo đóng gói trong Docker
+├── test/                    # Kiểm thử
+├── nbproject/               # Cấu hình NetBeans
+├── pom.xml                  # Maven build
+├── Dockerfile               # Docker/Tomcat trên Render
+└── build.xml                # NetBeans/Ant
 ```
 
-## 🚀 Hướng dẫn chạy trên máy cá nhân
+Các thư mục `build/`, `dist/`, `target/`, `uploads/` và file cấu hình chứa thông tin riêng không dùng để chia sẻ source. `cloud/demo-products/` khác với `uploads/`: đây là nguồn ảnh mẫu được đưa vào Docker image.
 
-### 1. Yêu cầu
+## 🚀 Chạy trên máy cá nhân
 
-- JDK **21**.
-- **Apache NetBeans** và **Tomcat 10.1.x** (Servlet/Jakarta EE 10).
-- **MySQL hoặc MariaDB** đang chạy (ví dụ qua XAMPP).
-- Các thư viện JAR tương ứng:
-  - `jakarta.servlet.jsp.jstl-3.0.1.jar`
-  - `jakarta.servlet.jsp.jstl-api-3.0.2.jar`
-  - `jbcrypt-0.4.jar`
-  - `mysql-connector-j-8.4.0.jar`
-- Internet cho các tài nguyên CDN và VNPAY Sandbox; chatbot cơ bản Java/MySQL không yêu cầu API AI.
+### Yêu cầu
 
-### 2. Lấy mã nguồn
+- **JDK 21**, Apache NetBeans, Tomcat **10.1.x**.
+- **MySQL/MariaDB** (có thể dùng XAMPP), tạo database tên `hdsports`.
+- Các thư viện JSP/JSTL, jBCrypt và MySQL Connector/J phù hợp. Với cấu hình Ant của NetBeans, có thể cần cập nhật đường dẫn JAR tại **Project Properties → Libraries**.
 
-```bash
-git clone https://github.com/GITHUB_USERNAME/REPOSITORY_NAME.git
-```
+### Các bước
 
-Mở thư mục `HDSports` bằng **NetBeans → File → Open Project**. Thay `GITHUB_USERNAME` và `REPOSITORY_NAME` bằng tên repository thật.
+1. Clone repository:
 
-### 3. Chuẩn bị database
+   ```bash
+   git clone https://github.com/dunghoang-dev/HDSports.git
+   ```
 
-1. Tạo database tên **`hdsports`** và một tài khoản MySQL có quyền cần thiết.
-2. **Import bản schema và dữ liệu mẫu đã được làm sạch thông tin cá nhân** từ bản sao lưu riêng của người phát triển.
-3. Project ZIP hiện tại **không chứa file `.sql` khởi tạo**, vì vậy chưa thể khôi phục toàn bộ database chỉ bằng `git clone`. Cần chuẩn bị tệp SQL an toàn trước khi chia sẻ cho người khác tự chạy.
+2. Chuẩn bị database `hdsports`. Chỉ sử dụng SQL demo đã được kiểm tra và làm sạch dữ liệu riêng tư (nếu có trong repository); không dùng bản sao lưu dữ liệu thật để chia sẻ công khai.
+3. Tạo file `web/META-INF/context.xml` từ `context.example.xml` (nếu có), hoặc cấu hình Tomcat JNDI `jdbc/hdsports` tương ứng với database local. **Không commit username/password thật.**
+4. Mở project trong NetBeans, chọn Java 21 và Tomcat 10.1; chỉnh Libraries nếu bản Ant dùng JAR cục bộ.
+5. Chọn **Clean and Build → Run Project**, sau đó truy cập:
 
-### 4. Cấu hình JNDI DataSource
+   `http://localhost:8080/HDSports/home`
 
-Sao chép tệp mẫu `web/META-INF/context.example.xml` thành `web/META-INF/context.xml`, rồi điền username/password của database **trên máy của bạn**:
+Tài khoản quản trị và mật khẩu không được công bố mặc định trong README. VNPAY trên máy local cần HTTPS public URL (ví dụ ngrok) để nhận IPN; COD và các chức năng cơ bản không cần cấu hình VNPAY.
 
-```xml
-<Resource
-    name="jdbc/hdsports"
-    auth="Container"
-    type="javax.sql.DataSource"
-    factory="org.apache.tomcat.dbcp.dbcp2.BasicDataSourceFactory"
-    driverClassName="com.mysql.cj.jdbc.Driver"
-    url="jdbc:mysql://localhost:3306/hdsports?useUnicode=true&amp;characterEncoding=UTF-8"
-    username="YOUR_DB_USER"
-    password="YOUR_DB_PASSWORD" />
-```
+## ☁️ Triển khai demo trên Render
 
-> [!WARNING]
-> **Không commit `context.xml` chứa thông tin thật.**
+Bản cloud được build bằng `pom.xml` và `Dockerfile`, chạy trên Tomcat và kết nối database **`hdsports` trên TiDB Cloud** qua JNDI/TLS. Website demo:
 
-Bảo đảm JDBC driver được Tomcat ứng dụng nạp đúng. Tên JNDI dùng trong chương trình là `java:comp/env/jdbc/hdsports`.
+**https://hdsports-web.onrender.com/HDSports/home**
 
-### 5. Cấu hình thư viện Java
+Các cấu hình riêng tư được quản lý tại **Render → Environment**, không ghi trực tiếp vào source:
 
-Trong **NetBeans → Project Properties → Libraries**, sửa các đường dẫn JAR vì `nbproject/project.properties` trong bản phát triển gốc tham chiếu thư mục tuyệt đối trên Windows. Kiểm tra JDK của project là **21** và chọn đúng máy chủ Tomcat.
-
-### 6. Chạy ứng dụng
-
-1. Khởi động MySQL/MariaDB.
-2. Trong NetBeans: **Clean and Build → Run Project**.
-3. Truy cập **`http://localhost:8080/HDSports/home`** (nếu context path là `/HDSports`).
-4. Tạo tài khoản khách hàng bằng form đăng ký. Tài khoản quản trị phụ thuộc vào dữ liệu DB được import; repository **không công bố sẵn mật khẩu Admin**.
-
-### 7. Ảnh upload
-
-Ảnh tĩnh đi cùng mã nguồn đặt tại `web/assets/images/`.
-
-Ảnh do Admin tải lên được lưu bên ngoài `web`:
-
-- `uploads/products/`
-- `uploads/categories/`
-- `uploads/brands/`
-
-Các Servlet ảnh phục vụ ảnh theo đường dẫn ứng dụng. Thư mục `uploads/` được loại khỏi Git để tránh commit dữ liệu phát sinh. Nếu database tham chiếu ảnh upload, cần cung cấp riêng các ảnh demo được phép công bố.
-
-## 💳 VNPAY Sandbox (tùy chọn)
-
-Tích hợp VNPAY đọc cấu hình từ **biến môi trường** hoặc Java system properties; không đặt mã bí mật trong Git:
-
-| Biến môi trường | Ý nghĩa |
+| Nhóm | Biến môi trường chính |
 | :--- | :--- |
-| `HDSPORTS_VNPAY_TMN_CODE` | Mã website Sandbox |
-| `HDSPORTS_VNPAY_HASH_SECRET` | Khóa ký giao dịch (bí mật) |
-| `HDSPORTS_VNPAY_PUBLIC_BASE_URL` | HTTPS public base URL, kết thúc bằng `/HDSports` |
+| TiDB | `TIDB_USER`, `TIDB_PASSWORD` |
+| VNPAY Sandbox | `HDSPORTS_VNPAY_TMN_CODE`, `HDSPORTS_VNPAY_HASH_SECRET`, `HDSPORTS_VNPAY_PUBLIC_BASE_URL` |
+| Cloudinary | `HDSPORTS_CLOUDINARY_ENABLED`, `HDSPORTS_CLOUDINARY_CLOUD_NAME`, `HDSPORTS_CLOUDINARY_API_KEY`, `HDSPORTS_CLOUDINARY_API_SECRET` |
+| Ứng dụng | `HDSPORTS_PROJECT_DIR`, `PORT` |
 
-Ví dụ cấu hình URL công khai (minh họa): `https://your-host.example/HDSports`.
+VNPAY sử dụng **Return URL và IPN** trên domain Render; IPN cần xác minh chữ ký và trạng thái giao dịch trước khi cập nhật đơn. Cloudinary lưu ảnh upload mới; ảnh tĩnh và ảnh demo được phục vụ từ ứng dụng.
 
-> [!IMPORTANT]
-> **Lưu ý:** `VnpayConfig.requireConfigured()` yêu cầu URL HTTPS công khai kết thúc `/HDSports`; vì vậy chỉ chạy localhost mà không có URL công khai hợp lệ thì **không thể hoàn thành đầy đủ luồng VNPAY hiện tại**. IPN phải truy cập được từ máy chủ VNPAY. Không coi callback trình duyệt là bằng chứng thanh toán cuối cùng.
+> [!NOTE]
+> Render Free có filesystem tạm thời và có thể tạm ngừng dịch vụ khi không có truy cập. Ảnh upload cũ chưa chuyển sang Cloudinary có thể không bền vững; tác vụ kiểm tra giao dịch quá hạn chạy trong Tomcat không được bảo đảm hoạt động liên tục khi dịch vụ ngủ. Bản triển khai nhằm phục vụ học tập và demo, **chưa được xác nhận sẵn sàng cho production**.
 
-## 🤖 Bật Ollama local (tùy chọn)
+## 🔐 Bảo mật và kiểm thử
 
-Không cần Ollama để dùng chatbot Java/MySQL cơ bản.
+- Xác thực mật khẩu bằng jBCrypt; phân quyền bằng `AuthFilter`/`AdminFilter`, bảo vệ các thao tác phù hợp bằng `CsrfFilter`.
+- Kiểm tra đầu vào upload, giới hạn loại file/dung lượng; khóa Cloudinary và VNPAY chỉ sử dụng phía server.
+- Các nghiệp vụ đơn hàng, thanh toán và tồn kho sử dụng kiểm tra trạng thái và transaction để hạn chế cập nhật trùng.
+- Đã kiểm thử các luồng chính trên môi trường demo: đăng ký/đăng nhập, Admin CRUD, giỏ hàng, COD, VNPAY Sandbox, chatbot và upload ảnh Cloudinary.
+- Các bài kiểm thử Java của chatbot nằm trong `test/test/`. Kết quả demo không thay thế kiểm toán bảo mật hoặc kiểm thử production.
+
+Không commit `.env`, `.env.render.local`, cấu hình chứa mật khẩu, database dump có dữ liệu cá nhân hoặc API Secret. Nên sao lưu TiDB độc lập và kiểm tra khả năng khôi phục trước các thay đổi lớn.
+
+## 🤖 Ollama local (tùy chọn)
+
+Chatbot mặc định không phụ thuộc Ollama. Có thể bật mô hình local:
 
 ```bash
 ollama pull qwen2.5:1.5b
-ollama list
 ```
 
-Cấu hình môi trường của tiến trình Tomcat/NetBeans:
-
-```text
+```dotenv
 HD_CHAT_OLLAMA_ENABLED=true
 HD_CHAT_OLLAMA_MODEL=qwen2.5:1.5b
 ```
 
-Ollama API mặc định sử dụng `http://127.0.0.1:11434`. Khi tắt hoặc không kết nối được Ollama, chatbot dùng cơ chế Java/MySQL dự phòng. Dữ liệu giá và tồn kho luôn lấy từ database, không lấy từ câu trả lời tự sinh của AI.
-
-## 🔐 Bảo mật và phạm vi sử dụng
-
-- Có `AuthFilter`, `AdminFilter` và `CsrfFilter`; một số đầu ra JSP được escape bằng JSTL.
-- Password được xử lý bằng jBCrypt; không ghi mật khẩu hoặc thông tin thẻ vào khung chat.
-- Nguồn ảnh upload được kiểm tra và phục vụ qua Servlet riêng.
-- **Lưu ý trước khi triển khai công khai:** cần kiểm thử thêm XSS, clickjacking, kiểm tra security headers, CSRF, quản lý session và IPN. Mã nguồn này **chưa được chứng nhận an toàn production**.
-- Chỉ sử dụng tài khoản, giao dịch và dữ liệu thử nghiệm khi trình diễn.
-
-## 🧪 Kiểm thử
-
-Các file kiểm thử chatbot nằm ở `test/test/`:
-
-- `ChatServiceC2Test.java`
-- `ChatC4SmokeTest.java`
-- `ChatC4LocalMockTest.java`
-- `ChatC6RegressionTest.java`
-
-Đây là các bài kiểm thử Java theo cấu trúc dự án hiện tại; cấu hình và phụ thuộc thực tế cần được kiểm tra trên NetBeans. Các bài thử đơn vị không thay thế kiểm thử tích hợp với MySQL/Tomcat/VNPAY thật.
+Nếu không kết nối được Ollama, chatbot sử dụng luồng Java/database dự phòng; thông tin giá và tồn kho vẫn lấy từ database.
 
 ## 📖 Tài liệu và bản quyền
 
-Đây là repository phục vụ **lưu trữ, học tập và trình bày đồ án**. Tác giả hoặc nhóm thực hiện cần bổ sung tên, học phần và thông tin trường nếu muốn công khai.
+Repository phục vụ mục đích **học tập, phát triển và trình bày đồ án**. Quyền với mã nguồn tự phát triển được quy định tại [`LICENSE`](LICENSE) nếu file này được cung cấp; không mặc định coi dự án là mã nguồn mở.
 
-**Mã nguồn tự phát triển:** Bản quyền được bảo lưu theo file [`LICENSE`](LICENSE). Đây **không phải giấy phép nguồn mở** và không tự động cho phép người khác sao chép, sử dụng lại hoặc phân phối mã nguồn ngoài các quyền mặc định theo pháp luật và điều khoản GitHub.
-
-**Nội dung bên thứ ba:** Tên thương hiệu, logo nhà sản xuất, ảnh sản phẩm, ảnh minh họa, thư viện, bộ biểu tượng và tài nguyên bên thứ ba thuộc quyền của chủ sở hữu tương ứng; file `LICENSE` không cấp quyền đối với những tài sản đó. Kiểm tra quyền sử dụng trước khi public.
+Logo, tên thương hiệu, ảnh sản phẩm và tài nguyên bên thứ ba thuộc quyền của chủ sở hữu tương ứng. Cần kiểm tra quyền sử dụng trước khi phân phối hoặc dùng vào mục đích thương mại.
 
 ---
 
-*HDSports · Java Web · Dự án học tập*
+*HDSports · Java Web · Render · TiDB Cloud · Cloudinary · VNPAY Sandbox*
