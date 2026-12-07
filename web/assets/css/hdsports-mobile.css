@@ -1,0 +1,647 @@
+/* =============================================
+   HDSPORTS - MOBILE RESPONSIVE
+   Chỉ tác động dưới 992px
+   ============================================= */
+
+@media (max-width: 991.98px) {
+
+    /* MENU KHÁCH HÀNG */
+    .hd-mobile-menu {
+        --bs-offcanvas-width: min(88vw, 380px);
+        z-index: 1060;
+        background: #fff;
+        color: #001A2D;
+    }
+
+    .hd-mobile-menu .offcanvas-header {
+        min-height: 67px;
+        padding: 15px 18px;
+        border-bottom: 1px solid #e5e9ef;
+    }
+
+    .hd-mobile-menu .offcanvas-body {
+        padding: 16px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .hd-mobile-accordion .accordion-item {
+        margin-bottom: 5px;
+        border: 1px solid #e3e8ee;
+        border-radius: 10px !important;
+        overflow: hidden;
+        background: white;
+    }
+
+    .hd-mobile-accordion .accordion-button {
+        min-height: 50px;
+        padding: 13px 15px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #142b3d;
+        background: #fff;
+        box-shadow: none;
+    }
+
+    .hd-mobile-accordion .accordion-button:not(.collapsed) {
+        background: #e7f2ff;
+        color: #003b70;
+        box-shadow: none;
+        border-bottom: 1px solid #cbdff4;
+    }
+
+    .hd-mobile-accordion .accordion-button:focus {
+        box-shadow: 0 0 0 2px rgba(0, 92, 170, .15);
+    }
+
+    /* CÁC MỤC CON CÓ BORDER RIÊNG */
+    .hd-mobile-submenu {
+        padding: 7px 10px 10px;
+        background: #fafbfc;
+    }
+
+    .hd-mobile-submenu>a,
+    .hd-mobile-submenu>form>button {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 43px;
+        padding: 10px 12px;
+        margin-bottom: 6px;
+        border: 1px solid #e0e6ed;
+        border-radius: 8px;
+        background: #fff;
+        color: #243746;
+        text-decoration: none;
+        font-size: 13px;
+        text-align: left;
+        line-height: 1.4;
+        transition: background-color .15s ease;
+    }
+
+    .hd-mobile-submenu>a:hover,
+    .hd-mobile-submenu>a:focus-visible,
+    .hd-mobile-submenu>form>button:focus-visible {
+        background: #eaf7e8;
+        border-color: #b5dbad;
+        color: #145b17;
+    }
+
+    .hd-mobile-user {
+        padding: 11px 12px;
+        margin-bottom: 8px;
+        border-radius: 8px;
+        background: #eff6ef;
+        color: #183d21;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .hd-mobile-logout {
+        font-family: inherit;
+        cursor: pointer;
+        color: #b42323 !important;
+    }
+
+    .hd-mobile-links {
+        display: grid;
+        gap: 8px;
+        margin-top: 18px;
+        padding-top: 15px;
+        border-top: 1px solid #e5e9ef;
+    }
+
+    .hd-mobile-links a {
+        display: flex;
+        align-items: center;
+        min-height: 45px;
+        padding: 11px 15px;
+        border: 1px solid #e3e8ee;
+        border-radius: 9px;
+        background: white;
+        color: #001A2D;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    /* CHATBOT KHÁCH HÀNG */
+    body:not(.hd-admin-body) .hd-chatbot {
+        position: fixed !important;
+        display: block !important;
+        right: 14px !important;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+        left: auto !important;
+        top: auto !important;
+        z-index: 1035 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    body:not(.hd-admin-body) .hd-chatbot-launcher {
+        display: inline-flex !important;
+        min-width: 52px;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 25px;
+        background: #001A2D;
+        border: 2px solid #78E723;
+        box-shadow: 0 5px 20px rgba(0, 26, 45, .25);
+    }
+
+    body:not(.hd-admin-body) .hd-chatbot-panel {
+        right: 0;
+        left: auto;
+        bottom: calc(100% + 10px);
+        width: min(370px, calc(100vw - 28px));
+        max-width: calc(100vw - 28px);
+        height: min(560px, calc(100dvh - 120px));
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    body:not(.hd-admin-body) .hd-chatbot-panel[hidden] {
+        display: none !important;
+    }
+
+    .hd-chatbot-messages {
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .hd-chatbot-form input {
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    /* ADMIN RESPONSIVE */
+    .hd-admin-body .hd-admin-layout {
+        display: block !important;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .hd-admin-body .hd-admin-main {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 16px !important;
+    }
+
+    .hd-admin-body .hd-admin-topbar {
+        gap: 8px;
+        flex-wrap: wrap;
+        min-height: 60px;
+    }
+
+    .hd-admin-body .hd-admin-topbar>div {
+        min-width: 0;
+    }
+
+    .hd-admin-body .hd-admin-brand {
+        font-size: 17px;
+    }
+
+    .hd-admin-body .hd-admin-side {
+        --bs-offcanvas-width: min(86vw, 320px);
+        background: #f5f7fa !important;
+        overflow-y: auto;
+        z-index: 1060;
+    }
+
+    .hd-admin-body .hd-admin-side .offcanvas-body {
+        overflow-y: auto;
+    }
+
+    .hd-admin-body .hd-admin-nav-link {
+        min-height: 45px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .hd-admin-body .hd-admin-main>* {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .hd-admin-body .hd-admin-table-box {
+        min-width: 0;
+        padding: 13px;
+        overflow-x: auto;
+    }
+
+    .hd-admin-body .table-responsive {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .hd-admin-body .table-responsive>table {
+        min-width: 650px;
+    }
+
+    .hd-admin-body .hd-admin-main .row>* {
+        min-width: 0;
+    }
+
+    .hd-admin-body .hd-admin-main img {
+        max-width: 100%;
+    }
+
+    .hd-admin-body .hd-admin-main input,
+    .hd-admin-body .hd-admin-main select,
+    .hd-admin-body .hd-admin-main textarea {
+        max-width: 100%;
+    }
+
+    .hd-admin-body .hd-admin-main .btn {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .hd-admin-body .hd-admin-main {
+        padding: 12px !important;
+    }
+
+    .hd-admin-body .hd-admin-main h1 {
+        font-size: 21px;
+        line-height: 1.35;
+    }
+
+    .hd-admin-body .hd-admin-stat {
+        min-height: 105px;
+        padding: 14px;
+    }
+
+    .hd-admin-body .hd-admin-table-box {
+        padding: 12px;
+        border-radius: 10px;
+    }
+
+    .hd-admin-body .hd-admin-topbar {
+        padding: 10px 12px !important;
+    }
+
+    .hd-admin-body .hd-admin-topbar .hd-admin-shop-link {
+        font-size: 12px;
+    }
+
+    .hd-admin-body .hd-admin-topbar .btn {
+        font-size: 12px;
+    }
+
+    .hd-admin-body .hd-admin-main .form-control,
+    .hd-admin-body .hd-admin-main .form-select {
+        font-size: 16px;
+    }
+
+    .hd-admin-body .hd-admin-main .card-body {
+        padding: 13px;
+    }
+
+    .hd-admin-body .hd-admin-main .breadcrumb {
+        flex-wrap: wrap;
+        overflow-wrap: anywhere;
+    }
+
+    /* Nút điều khiển có thể xuống dòng */
+    .hd-admin-body .hd-admin-main form .btn {
+        margin-bottom: 4px;
+    }
+
+    .hd-admin-body .hd-admin-main .table-responsive>table {
+        min-width: 620px;
+    }
+}
+
+/* =============================================
+   HDSports Admin - Mobile Card Tables
+   Chỉ áp dụng trên điện thoại
+   ============================================= */
+
+@media (max-width: 767.98px) {
+
+    .hd-admin-body .table-responsive.hd-mobile-card-wrap {
+        overflow: visible !important;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hd-admin-body .hd-mobile-card-table {
+        display: block;
+        width: 100% !important;
+        min-width: 0 !important;
+        border: 0;
+        background: transparent;
+    }
+
+    .hd-admin-body .hd-mobile-card-table thead {
+        display: none;
+    }
+
+    .hd-admin-body .hd-mobile-card-table tbody {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        width: 100%;
+    }
+
+    .hd-admin-body .hd-mobile-card-table tbody tr {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        padding: 10px 12px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(0, 26, 45, .05);
+    }
+
+    .hd-admin-body .hd-mobile-card-table tbody td {
+        display: grid;
+        grid-template-columns: minmax(82px, 36%) minmax(0, 1fr);
+        align-items: start;
+        gap: 10px;
+        width: 100%;
+        min-width: 0;
+        padding: 10px 2px;
+        border-bottom: 1px solid #eef1f5;
+        text-align: left !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    .hd-admin-body .hd-mobile-card-table tbody td:last-child {
+        border-bottom: 0;
+    }
+
+    .hd-admin-body .hd-mobile-card-table tbody td::before {
+        content: attr(data-mobile-label);
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    .hd-admin-body .hd-mobile-card-table tbody td > * {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .hd-admin-body .hd-mobile-card-table tbody td img {
+        max-width: 80px;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .hd-admin-body .hd-mobile-card-table tbody td .badge {
+        white-space: normal;
+        text-align: left;
+        line-height: 1.4;
+    }
+
+    .hd-admin-body .hd-mobile-card-table tbody td .d-flex {
+        flex-wrap: wrap !important;
+        gap: 6px;
+    }
+
+    .hd-admin-body .hd-mobile-card-table tbody td .btn {
+        font-size: 12px;
+        padding: 7px 10px;
+        white-space: normal;
+    }
+
+    /* Hàng thông báo khi không có dữ liệu */
+    .hd-admin-body .hd-mobile-card-table tbody td[colspan] {
+        display: block;
+        text-align: center !important;
+    }
+
+    .hd-admin-body .hd-mobile-card-table tbody td[colspan]::before {
+        display: none;
+    }
+
+    /* Bảo đảm phần nội dung Admin không tràn */
+    .hd-admin-body .hd-admin-main,
+    .hd-admin-body .hd-admin-layout {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+/* Giỏ hàng trên thanh navbar mobile */
+.hd-mobile-cart {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+    .hd-header .hd-navbar > .container-xl {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 10px;
+    }
+
+    .hd-header .hd-navbar-brand {
+        margin-right: auto !important;
+        min-width: 0;
+    }
+
+    .hd-mobile-cart {
+        display: inline-flex;
+        position: relative;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        color: #fff;
+        border: 1px solid rgba(255,255,255,.2);
+        border-radius: 8px;
+        text-decoration: none;
+    }
+
+    .hd-mobile-cart i {
+        font-size: 21px;
+        line-height: 1;
+    }
+
+    .hd-mobile-cart-count {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        min-width: 19px;
+        height: 19px;
+        padding: 1px 4px;
+        border-radius: 999px;
+        background: #78e723;
+        color: #001a2d;
+        font-size: 10px;
+        font-weight: 800;
+        line-height: 17px;
+        text-align: center;
+    }
+
+    .hd-header .navbar-toggler {
+        margin-left: 0;
+        flex-shrink: 0;
+    }
+}
+
+/* Nút chatbot nhỏ gọn trên mobile */
+@media (max-width: 600px) {
+
+    body:not(.hd-admin-body) .hd-chatbot {
+        right: 12px !important;
+        bottom: calc(
+            12px + env(safe-area-inset-bottom, 0px)
+        ) !important;
+    }
+
+    body:not(.hd-admin-body) .hd-chatbot-launcher {
+        width: 43px !important;
+        height: 43px !important;
+        min-width: 43px !important;
+        min-height: 43px !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        border-radius: 50% !important;
+        border: 2px solid #78e723;
+        box-shadow: 0 3px 12px rgba(0, 26, 45, .2);
+    }
+
+    body:not(.hd-admin-body) .hd-chatbot-launcher i {
+        font-size: 19px !important;
+        line-height: 1;
+    }
+
+    /* Ẩn chữ Hỗ trợ, chỉ giữ biểu tượng */
+    body:not(.hd-admin-body) .hd-chatbot-launcher-label {
+        display: none !important;
+    }
+
+    /* Khung chat vẫn giữ kích thước dễ đọc */
+    body:not(.hd-admin-body) .hd-chatbot-panel {
+        width: min(350px, calc(100vw - 24px));
+        max-width: calc(100vw - 24px);
+        height: min(520px, calc(100dvh - 110px));
+    }
+}
+
+/* ===========================================
+   MOBILE MINI-CART - HDSPORTS
+   =========================================== */
+
+@media (max-width: 991.98px) {
+
+    /* Vị trí trên thanh navbar */
+    .hd-mobile-cart-slot {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        min-width: 40px;
+    }
+
+    .hd-mobile-cart-slot [hidden] {
+        display: none !important;
+    }
+
+    .hd-mobile-cart-slot .hd-cart-parent {
+        display: flex;
+        align-items: center;
+        position: static;
+    }
+
+    /* Nút giỏ hàng */
+    .hd-mobile-cart-slot .hd-cart-trigger {
+        display: inline-flex;
+        position: relative;
+        align-items: center;
+        justify-content: center;
+
+        width: 40px;
+        height: 40px;
+        padding: 0;
+
+        border: 1px solid rgba(255,255,255,.2);
+        border-radius: 8px;
+
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .hd-mobile-cart-slot .hd-cart-trigger i {
+        font-size: 21px;
+    }
+
+    .hd-mobile-cart-slot .hd-cart-trigger .hd-cart-count {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        font-size: 10px;
+        z-index: 2;
+    }
+
+    /* Mini-cart xuất hiện bên dưới navbar */
+    .hd-mobile-cart-slot .hd-mini-cart.dropdown-menu {
+        position: fixed !important;
+        top: 66px !important;
+        right: 8px !important;
+        left: auto !important;
+
+        width: calc(100vw - 16px) !important;
+        max-width: 390px !important;
+
+        max-height: calc(100dvh - 82px);
+        overflow-y: auto;
+
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(0, 26, 45, .2);
+
+        z-index: 1070;
+    }
+
+    /* Nội dung sản phẩm */
+    .hd-mobile-cart-slot .hd-mini-line {
+        grid-template-columns: 60px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .hd-mobile-cart-slot .hd-mini-photo img {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+    }
+
+    .hd-mobile-cart-slot .hd-mini-name {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .hd-mobile-cart-slot .hd-mini-cart-scroll {
+        max-height: min(48dvh, 370px);
+        overflow-y: auto;
+    }
+
+    /* Nút điều khiển phù hợp màn hình nhỏ */
+    .hd-mobile-cart-slot .hd-mini-actions {
+        display: grid;
+        gap: 8px;
+    }
+
+    .hd-mobile-cart-slot .hd-mini-actions .btn {
+        width: 100%;
+        white-space: normal;
+        font-size: 12px;
+    }
+}
+
+@media (min-width: 992px) {
+    .hd-mobile-cart-slot {
+        display: none !important;
+    }
+}

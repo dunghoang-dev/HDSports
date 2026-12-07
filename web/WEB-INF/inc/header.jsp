@@ -23,6 +23,7 @@
             <link href="${pageContext.request.contextPath}/assets/css/hdsports-chatbot.css?v=1" rel="stylesheet">
             <link href="${pageContext.request.contextPath}/assets/css/hdsports-chatbot-cards.css?v=1" rel="stylesheet">
             <link href="${pageContext.request.contextPath}/assets/css/hdsports-chatbot-orders.css?v=1" rel="stylesheet">
+            <link href="${pageContext.request.contextPath}/assets/css/hdsports-mobile.css?v=1" rel="stylesheet">
         </head>
 
         <body data-context="${pageContext.request.contextPath}">
