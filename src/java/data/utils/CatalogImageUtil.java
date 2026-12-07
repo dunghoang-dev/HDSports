@@ -67,6 +67,9 @@ public final class CatalogImageUtil {
                 if (ImageIO.read(in) == null)
                     throw new IllegalArgumentException("Không thể đọc ảnh");
             }
+        // Keep legacy uploads and web/assets paths unchanged.
+        if (CloudinaryImageStore.enabled())
+            return CloudinaryImageStore.upload(part, kind, ext);
         Path dir = directory(kind);
         String prefix = "categories".equals(kind) ? "category-" : "brand-";
         String name = prefix + UUID.randomUUID().toString().replace("-", "") + "." + ext;
@@ -81,6 +84,12 @@ public final class CatalogImageUtil {
     }
 
     public static void deleteIfOwned(String image) {
+        if (image != null && image.matches("uploads/(categories/cloud-category|brands/cloud-brand)-[a-f0-9]{32}\\.(jpg|png|webp)")) {
+            String kind = image.startsWith("uploads/categories/") ? "categories" : "brands";
+            CloudinaryImageStore.deleteIfOwned(image, kind);
+            return;
+        }
+
         if (image == null || !image.matches("uploads/(categories/category|brands/brand)-[a-f0-9]{32}\\.(jpg|png|webp)"))
             return;
         String kind = image.startsWith("uploads/categories/") ? "categories" : "brands";

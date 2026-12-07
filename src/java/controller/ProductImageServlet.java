@@ -1,6 +1,7 @@
 package controller;
 
 import data.utils.ProductImageUtil;
+import data.utils.CloudinaryImageStore;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -18,6 +19,10 @@ public class ProductImageServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException {
         String name = req.getPathInfo();
+        if (name != null && name.matches("/cloud-product-[a-f0-9]{32}\\.(jpg|png|webp)")) {
+            res.sendRedirect(CloudinaryImageStore.deliveryUrl("products", name.substring(1)));
+            return;
+        }
         if (name == null || !name.matches("/product-[a-f0-9]{32}\\.(jpg|png|webp)")) {
             res.sendError(404);
             return;

@@ -69,6 +69,9 @@ public final class ProductImageUtil {
                     throw new IllegalArgumentException("Không đọc được ảnh");
             }
         }
+        // Preserve old local/Docker images; only new images go to Cloudinary when enabled.
+        if (CloudinaryImageStore.enabled())
+            return CloudinaryImageStore.upload(part, "products", ext);
         Path dir = directory();
         String name = "product-" + UUID.randomUUID().toString().replace("-", "") + "." + ext;
         Path target = dir.resolve(name);
@@ -82,6 +85,11 @@ public final class ProductImageUtil {
     }
 
     public static void deleteIfOwned(String image) {
+        if (image != null && image.matches("uploads/products/cloud-product-[a-f0-9]{32}\\.(jpg|png|webp)")) {
+            CloudinaryImageStore.deleteIfOwned(image, "products");
+            return;
+        }
+
         if (image == null || !image.matches("uploads/products/product-[a-f0-9]{32}\\.(jpg|png|webp)"))
             return;
         try {

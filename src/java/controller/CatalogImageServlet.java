@@ -1,6 +1,7 @@
 package controller;
 
 import data.utils.CatalogImageUtil;
+import data.utils.CloudinaryImageStore;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,6 +19,11 @@ public class CatalogImageServlet extends HttpServlet {
         String kind = "/uploads/categories".equals(servlet) ? "categories"
                 : "/uploads/brands".equals(servlet) ? "brands" : null;
         String prefix = "categories".equals(kind) ? "category-" : "brand-";
+        if (kind != null && path != null && path.matches("/cloud-" +
+                ("categories".equals(kind) ? "category-" : "brand-") + "[a-f0-9]{32}\\.(jpg|png|webp)")) {
+            res.sendRedirect(CloudinaryImageStore.deliveryUrl(kind, path.substring(1)));
+            return;
+        }
         if (kind == null || path == null || !path.matches("/" + prefix + "[a-f0-9]{32}\\.(jpg|png|webp)")) {
             res.sendError(404);
             return;
