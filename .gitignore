@@ -8,6 +8,7 @@
 # Local database & Tomcat credentials
 /web/META-INF/context.xml
 .env
+.env.render.local
 .env.*
 !.env.example
 *.key
@@ -32,3 +33,6 @@
 Thumbs.db
 .idea/
 .vscode/
+
+# Maven generated output
+/target/

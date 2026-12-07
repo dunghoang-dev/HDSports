@@ -1,13 +1,18 @@
--- HDSports public demo export: table structure and public catalog data only.
--- User accounts, orders, order items, and testimonials intentionally omitted.
--- To run login tests, create demo users locally through the application.
+-- HDSPORTS — PUBLIC DATABASE DEMO
+-- Contains full table structures, indexes and foreign keys (14 tables).
+-- Intentionally excludes all users, orders, order items, payment transactions,
+-- order status history and testimonials (unverified celebrity endorsements).
+-- Database must be created separately and selected before importing.
+-- Only import into a fresh, EMPTY database. Do not import over the live hdsports DB.
+-- Upload paths in products are retained as metadata; those files are NOT in this SQL.
+-- For live cloud use, upload/demo-image storage must be configured separately.
 
 -- phpMyAdmin SQL Dump
 -- version 5.2.0
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 29, 2026 at 02:49 PM
+-- Generation Time: Dec 06, 2026 at 02:26 PM
 -- Server version: 10.4.27-MariaDB
 -- PHP Version: 7.4.33
 
@@ -164,7 +169,8 @@ CREATE TABLE `orders` (
 -- Dumping data for table `orders`
 --
 
--- Omitted private/sample data from `orders` for public GitHub demo.
+-- Demo export: rows for orders intentionally omitted.
+
 
 -- --------------------------------------------------------
 
@@ -189,7 +195,56 @@ CREATE TABLE `order_items` (
 -- Dumping data for table `order_items`
 --
 
--- Omitted private/sample data from `order_items` for public GitHub demo.
+-- Demo export: rows for order_items intentionally omitted.
+
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `order_status_history`
+--
+
+CREATE TABLE `order_status_history` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `id_order` bigint(20) UNSIGNED NOT NULL,
+  `actor_user_id` bigint(20) UNSIGNED DEFAULT NULL,
+  `old_status` varchar(24) DEFAULT NULL,
+  `new_status` varchar(24) NOT NULL,
+  `reason` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `order_status_history`
+--
+
+-- Demo export: rows for order_status_history intentionally omitted.
+
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `payment_transactions`
+--
+
+CREATE TABLE `payment_transactions` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `id_order` bigint(20) UNSIGNED NOT NULL,
+  `txn_ref` varchar(64) NOT NULL,
+  `amount_vnd` bigint(20) NOT NULL,
+  `status` varchar(24) NOT NULL DEFAULT 'pending',
+  `vnp_transaction_no` varchar(80) DEFAULT NULL,
+  `vnp_response_code` varchar(10) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `processed_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `payment_transactions`
+--
+
+-- Demo export: rows for payment_transactions intentionally omitted.
+
 
 -- --------------------------------------------------------
 
@@ -417,7 +472,7 @@ INSERT INTO `product_variants` (`id`, `id_product`, `size`, `color`, `color_hex`
 (54, 20, '39', 'Trắng', '#eeeeee', 15),
 (55, 20, '40', 'Xanh', '#1d68be', 16),
 (56, 20, '41', 'Đỏ', '#d52e36', 17),
-(57, 21, 'S', 'Trắng', '#eeeeee', 15),
+(57, 21, 'S', 'Trắng', '#eeeeee', 14),
 (58, 21, 'M', 'Xanh', '#1d68be', 16),
 (59, 21, 'L', 'Đỏ', '#d52e36', 17),
 (60, 21, 'XL', 'Đen', '#222222', 18),
@@ -492,7 +547,7 @@ INSERT INTO `product_variants` (`id`, `id_product`, `size`, `color`, `color_hex`
 (133, 8, '41', 'Xanh', '#4acf53', 10),
 (134, 8, '42', 'Xanh', '#46b937', 10),
 (135, 8, '43', 'Xanh', '#549f23', 10),
-(136, 8, '44', 'Xanh', '#2fa237', 10),
+(136, 8, '44', 'Xanh', '#2fa237', 9),
 (137, 8, '45', 'Xanh', '#3fb33d', 10),
 (138, 8, '36', 'Hồng', '#f471bd', 10),
 (139, 8, '37', 'Hồng', '#ec88d2', 10),
@@ -518,7 +573,8 @@ CREATE TABLE `testimonials` (
 -- Dumping data for table `testimonials`
 --
 
--- Omitted private/sample data from `testimonials` for public GitHub demo.
+-- Demo export: rows for testimonials intentionally omitted.
+
 
 -- --------------------------------------------------------
 
@@ -541,7 +597,8 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
--- Omitted private/sample data from `users` for public GitHub demo.
+-- Demo export: rows for users intentionally omitted.
+
 
 --
 -- Indexes for dumped tables
@@ -595,6 +652,22 @@ ALTER TABLE `order_items`
   ADD KEY `idx_order_items_order` (`id_order`),
   ADD KEY `idx_order_items_product` (`id_product`),
   ADD KEY `idx_order_items_variant` (`id_variant`);
+
+--
+-- Indexes for table `order_status_history`
+--
+ALTER TABLE `order_status_history`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `ix_history_order_time` (`id_order`,`created_at`),
+  ADD KEY `ix_history_actor` (`actor_user_id`);
+
+--
+-- Indexes for table `payment_transactions`
+--
+ALTER TABLE `payment_transactions`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_payment_txn_ref` (`txn_ref`),
+  ADD KEY `ix_payment_order` (`id_order`);
 
 --
 -- Indexes for table `popular_searches`
@@ -686,6 +759,18 @@ ALTER TABLE `order_items`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `order_status_history`
+--
+ALTER TABLE `order_status_history`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
+
+--
+-- AUTO_INCREMENT for table `payment_transactions`
+--
+ALTER TABLE `payment_transactions`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
 -- AUTO_INCREMENT for table `popular_searches`
 --
 ALTER TABLE `popular_searches`
@@ -738,6 +823,19 @@ ALTER TABLE `order_items`
   ADD CONSTRAINT `fk_order_item_order` FOREIGN KEY (`id_order`) REFERENCES `orders` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_order_item_product` FOREIGN KEY (`id_product`) REFERENCES `products` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_order_item_variant` FOREIGN KEY (`id_variant`) REFERENCES `product_variants` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+--
+-- Constraints for table `order_status_history`
+--
+ALTER TABLE `order_status_history`
+  ADD CONSTRAINT `fk_history_order` FOREIGN KEY (`id_order`) REFERENCES `orders` (`id`),
+  ADD CONSTRAINT `fk_history_user` FOREIGN KEY (`actor_user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL;
+
+--
+-- Constraints for table `payment_transactions`
+--
+ALTER TABLE `payment_transactions`
+  ADD CONSTRAINT `fk_payment_order` FOREIGN KEY (`id_order`) REFERENCES `orders` (`id`);
 
 --
 -- Constraints for table `products`
